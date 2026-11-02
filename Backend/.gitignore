@@ -24,4 +24,4 @@ dist-ssr
 *.sln
 *.sw?
 
-/generate/prisma
+/src/generated/prisma
