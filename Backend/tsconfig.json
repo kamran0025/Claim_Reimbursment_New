@@ -4,6 +4,9 @@
     // File Layout
     "rootDir": ".",
     "outDir": "./dist",
+    "allowImportingTsExtensions": true,
+"rewriteRelativeImportExtensions": true,
+
 
     // Environment Settings
     // See also https://aka.ms/tsconfig/module
