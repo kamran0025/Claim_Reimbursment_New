@@ -1,35 +1,30 @@
-// Static auth: no backend, no cookie. Logging in just checks the email +
-// demo password against the in-memory users and remembers the user id in
-// sessionStorage (see `./db.ts`).
+// Auth against the real backend. The session lives in the httpOnly
+// `access_token` cookie the server sets on login — nothing is stored
+// client-side.
 import type { User } from '@/types/models';
 import { Role } from '@/types/enums';
-import { ApiError, ErrorCode } from './errors';
-import { currentUser, db, delay, setSession } from './db';
+import { request } from './http';
 
-export async function login(email: string, password: string): Promise<User> {
-  await delay();
-  const user = db.users.find((u) => u.email.toLowerCase() === email.trim().toLowerCase());
-  if (!user || !user.isActive || password !== DEMO_PASSWORD) {
-    throw new ApiError(ErrorCode.INVALID_CREDENTIALS, 'Invalid email or password.');
-  }
-  setSession(user.id);
-  return { ...user };
+export function login(email: string, password: string): Promise<User> {
+  return request<User>({ method: 'POST', url: '/auth/login', data: { email: email.trim(), password } });
 }
 
 export async function logout(): Promise<void> {
-  await delay(100);
-  setSession(null);
+  await request<null>({ method: 'POST', url: '/auth/logout' });
 }
 
-export async function me(): Promise<User> {
-  await delay(100);
-  return { ...currentUser() };
+export function me(): Promise<User> {
+  return request<User>({ method: 'GET', url: '/auth/me' });
 }
 
-/** Demo-only: every user shares this password. */
+/** Demo-only: every seeded user (Backend/prisma/seed.ts) shares this password. */
 export const DEMO_PASSWORD = 'password123';
 
-/** Powers the "pick a seeded user" convenience login screen. */
+/**
+ * Powers the "pick a seeded user" convenience login screen. There's no
+ * backend endpoint for this; the list mirrors Backend/prisma/seed.ts. Only
+ * `email` is used to log in, so the ids here are display keys only.
+ */
 export async function listSeededLogins(): Promise<Pick<User, 'id' | 'name' | 'email' | 'role'>[]> {
   return SEEDED_LOGINS;
 }

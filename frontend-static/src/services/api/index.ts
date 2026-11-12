@@ -2,12 +2,12 @@
 // THE ONE BOUNDARY.
 //
 // Every data access in this app goes through the modules re-exported here.
-// In this static build they are backed by an in-memory store (`./db.ts`,
-// seeded from `./mockData.ts`) — no network calls at all. To wire up a
-// real backend, change only the *internals* of these files
-// (fetch calls instead of in-memory array operations); every function
-// keeps the same name, parameters, return shape, and thrown-error shape,
-// so nothing in `features/*`, `pages/*`, or `hooks/*` needs to change.
+// They call the real backend over HTTP via the shared axios instance in
+// `./http.ts` (base URL from `VITE_API_BASE_URL`, default
+// http://localhost:8080; cookie auth via `withCredentials`). Endpoints are
+// documented in Backend/API.md. Every function returns plain data and throws
+// `ApiError` on failure, so `features/*`, `pages/*` and `hooks/*` never touch
+// axios directly.
 // -----------------------------------------------------------------------
 export * as authApi from './authService';
 export * as claimsApi from './claimsService';

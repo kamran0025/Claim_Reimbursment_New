@@ -11,7 +11,8 @@ const app = express();
 const PORT = process.env.PORT || 8080;
 app.use(pinoHttp({ logger }));
 app.use(express.json());
-app.use(cors());
+// Cookie auth needs an explicit origin + credentials; a wildcard origin is rejected by browsers.
+app.use(cors({ origin: process.env.CORS_ORIGIN?.split(',') ?? 'http://localhost:5173', credentials: true }));
 app.use(errorMiddleware);
 app.use(cookieParser());
 

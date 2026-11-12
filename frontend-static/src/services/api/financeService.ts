@@ -1,7 +1,7 @@
-// Finance CSV export, generated client-side from the in-memory store.
-import { ClaimStatus, Role } from '@/types/enums';
-import { toCsv } from '@/utils/csv';
-import { db, decorateClaim, delay, requireRole } from './db';
+// Finance CSV export (streamed by the server as text/csv) and the
+// approval-reminder trigger.
+import type { ClaimStatus } from '@/types/enums';
+import { request, requestRaw } from './http';
 
 export interface ExportFilters {
   dateFrom?: string;
@@ -15,28 +15,47 @@ export interface ExportResult {
   rowCount: number;
 }
 
-const HEADERS = ['Claim ID', 'Title', 'Claimant', 'Status', 'Total', 'Assigned Approver', 'Decided By', 'Submitted At', 'Decided At'];
+function filenameFrom(disposition: unknown): string | null {
+  if (typeof disposition !== 'string') return null;
+  const match = /filename\*?=(?:UTF-8'')?"?([^";]+)"?/i.exec(disposition);
+  return match ? decodeURIComponent(match[1]) : null;
+}
+
+/** Counts CSV records (minus the header), respecting quoted newlines. */
+function countRows(csv: string): number {
+  let rows = 0;
+  let inQuotes = false;
+  for (let i = 0; i < csv.length; i++) {
+    const ch = csv[i];
+    if (ch === '"') inQuotes = !inQuotes;
+    else if (ch === '\n' && !inQuotes) rows++;
+  }
+  if (csv.length && !csv.endsWith('\n')) rows++;
+  return Math.max(rows - 1, 0);
+}
 
 export async function exportClaims(filters: ExportFilters): Promise<ExportResult> {
-  await delay();
-  requireRole(Role.FINANCE);
-  const rows = db.claims
-    .filter((c) => c.status !== ClaimStatus.DRAFT)
-    .filter((c) => !filters.status?.length || filters.status.includes(c.status))
-    .filter((c) => !filters.dateFrom || (c.submittedAt ?? c.createdAt).slice(0, 10) >= filters.dateFrom)
-    .filter((c) => !filters.dateTo || (c.submittedAt ?? c.createdAt).slice(0, 10) <= filters.dateTo)
-    .map(decorateClaim)
-    .map((c) => ({
-      'Claim ID': c.id,
-      Title: c.title,
-      Claimant: c.claimant?.name ?? '',
-      Status: c.status,
-      Total: c.total.toFixed(2),
-      'Assigned Approver': c.assignedApprover?.name ?? '',
-      'Decided By': c.decidedBy?.name ?? '',
-      'Submitted At': c.submittedAt ?? '',
-      'Decided At': c.decidedAt ?? '',
-    }));
-  const csv = rows.length ? toCsv(rows) : HEADERS.join(',');
-  return { csv, filename: `claims-export-${new Date().toISOString().slice(0, 10)}.csv`, rowCount: rows.length };
+  const { data: csv, headers } = await requestRaw<string>({
+    method: 'GET',
+    url: '/finance/export',
+    params: filters,
+    responseType: 'text',
+    headers: { Accept: 'text/csv' },
+  });
+  return {
+    csv,
+    filename: filenameFrom(headers['content-disposition']) ?? `claims-export-${new Date().toISOString().slice(0, 10)}.csv`,
+    rowCount: countRows(csv),
+  };
+}
+
+export interface ReminderRunResult {
+  claimsReminded: number;
+  emailsSent: number;
+  emailsFailed: number;
+}
+
+/** Runs the approval-reminder job now (it otherwise runs on the server's cron). */
+export function runApprovalReminders(): Promise<ReminderRunResult> {
+  return request<ReminderRunResult>({ method: 'POST', url: '/finance/reminders/run' });
 }
