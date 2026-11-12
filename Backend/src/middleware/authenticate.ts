@@ -10,7 +10,6 @@ export const authenticate = async (req: Request, res: Response, next: NextFuncti
     let userId: string;
     try{
         userId = verifyToken(token).sub;
-        console.log("userId", userId);
     }catch (err) {
         throw new ApiError(ErrorCode.UNAUTHENTICATED, "Session expired. Please log in again.");
     } 

@@ -1,15 +1,15 @@
 import express from 'express';
 import 'dotenv/config';
 import cors from 'cors';
-import logger from "../src/utils/logger.ts";
-import { pinoHttp } from 'pino-http';
+import logger, { httpLogger } from "./utils/logger.ts";
 import { errorMiddleware } from './middleware/errorMiddleware.ts';
 import cookieParser from 'cookie-parser';
 import { authRouter } from './routes/auth.ts';
+import { usersRouter } from './routes/users.ts';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
-app.use(pinoHttp({ logger }));
+app.use(httpLogger);
 app.use(express.json());
 // Cookie auth needs an explicit origin + credentials; a wildcard origin is rejected by browsers.
 app.use(cors({ origin: process.env.CORS_ORIGIN?.split(',') ?? 'http://localhost:5173', credentials: true }));
@@ -21,6 +21,7 @@ app.get('/healthcheck', (req, res) => {
 });
 
 app.use('/auth', authRouter);
+app.use('/users', usersRouter);
 
 app.listen(PORT, () => {
   logger.info(`Server is running on port ${PORT}`);
