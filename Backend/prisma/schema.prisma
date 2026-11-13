@@ -18,6 +18,42 @@ enum Role {
   CLAIMANT
 }
 
+enum ClaimStatus {
+  DRAFT
+  PENDING_APPROVAL
+  PENDING_FINANCE_APPROVAL
+  INFO_REQUESTED
+  REJECTED
+  APPROVED
+  CANCELLED
+}
+
+enum ClaimMessageType {
+  INFO_REQUEST
+  RESPONSE
+  APPROVER_CHANGED
+}
+
+enum AuditAction {
+  CLAIM_CREATED
+  CLAIM_UPDATED
+  ITEM_ADDED
+  ITEM_UPDATED
+  ITEM_DELETED
+  RECEIPT_UPLOADED
+  RECEIPT_DELETED
+  CLAIM_SUBMITTED
+  CLAIM_RESUBMITTED
+  CLAIM_CANCELLED
+  CLAIM_INFO_REQUESTED
+  CLAIM_INFO_RESPONDED
+  CLAIM_ESCALATED
+  CLAIM_APPROVED
+  CLAIM_REJECTED
+  CLAIM_REASSIGNED
+  APPROVAL_REMINDER_SENT
+}
+
 model User {
   id           String   @id @default(cuid())
   name         String
@@ -27,4 +63,118 @@ model User {
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
+
+  claimsFiled      Claim[]        @relation("ClaimClaimant")
+  claimsAssigned   Claim[]        @relation("ClaimAssignedApprover")
+  claimsDecided    Claim[]        @relation("ClaimDecidedBy")
+  claimsEscalated  Claim[]        @relation("ClaimApproverApprovedBy")
+  claimsRejected   Claim[]        @relation("ClaimRejectedBy")
+  receiptsUploaded Receipt[]      @relation("ReceiptUploadedBy")
+  messagesSent     ClaimMessage[] @relation("ClaimMessageSender")
+  auditLogsActed   AuditLog[]     @relation("AuditLogActor")
+}
+
+model Claim {
+  id                 String      @id @default(cuid())
+  claimantId         String
+  title              String
+  status             ClaimStatus @default(DRAFT)
+  assignedApproverId String?
+  decidedById        String? //	The final decision: whoever closed the claim, whether by approving or rejecting.
+  decidedAt          DateTime?
+
+  approverApprovedById String? // The approver who approved the claim, if applicable. Means we have hierarchy of approvers, and the claim was approved by one of them.
+  approverApprovedAt   DateTime?
+  rejectionReson       String?
+  rejectedById         String?
+  rejectedAt           DateTime?
+  submittedAt          DateTime?
+  submissionCycle      Int       @default(1)
+  assignedAt           DateTime?
+  lastRemindedAt       DateTime?
+  reminderCount        Int       @default(0)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  claimant           User           @relation("ClaimClaimant", fields: [claimantId], references: [id])
+  assignedApprover   User?          @relation("ClaimAssignedApprover", fields: [assignedApproverId], references: [id])
+  decidedBy          User?          @relation("ClaimDecidedBy", fields: [decidedById], references: [id])
+  approverApprovedBy User?          @relation("ClaimApproverApprovedBy", fields: [approverApprovedById], references: [id])
+  rejectedBy         User?          @relation("ClaimRejectedBy", fields: [rejectedById], references: [id])
+  claimItems         ClaimItem[]
+  receipts           Receipt[]
+  claimMessages      ClaimMessage[]
+  auditLogs          AuditLog[]
+}
+
+model ExpenseCategory {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  maxAmount Decimal? @db.Decimal(10, 2)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  items ClaimItem[]
+}
+
+model ClaimItem {
+  id            String   @id @default(cuid())
+  claimId       String
+  expenseDate   DateTime
+  categoryId    String
+  categoryLimit Decimal? @db.Decimal(10, 2)
+  description   String
+  amount        Decimal  @db.Decimal(10, 2)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  claim    Claim           @relation(fields: [claimId], references: [id])
+  category ExpenseCategory @relation(fields: [categoryId], references: [id])
+  receipts Receipt[]
+}
+
+model Receipt {
+  id           String   @id @default(cuid())
+  claimId      String
+  claimItemId  String?
+  fileName     String
+  mimeType     String
+  fileSize     Int
+  storagePath  String
+  uploadedById String
+  createdAt    DateTime @default(now())
+
+  claim      Claim          @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  claimItem  ClaimItem?     @relation(fields: [claimItemId], references: [id], onDelete: SetNull)
+  uploadedBy User           @relation("ReceiptUploadedBy", fields: [uploadedById], references: [id])
+  messages   ClaimMessage[] @relation("ClaimMessageAttachedReceipt")
+}
+
+model ClaimMessage {
+  id                String           @id @default(cuid())
+  claimId           String
+  // Null for system notices (APPROVER_CHANGED).
+  senderId          String?
+  type              ClaimMessageType
+  message           String
+  attachedReceiptId String?
+  createdAt         DateTime         @default(now())
+
+  claim           Claim    @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  sender          User?    @relation("ClaimMessageSender", fields: [senderId], references: [id])
+  attachedReceipt Receipt? @relation("ClaimMessageAttachedReceipt", fields: [attachedReceiptId], references: [id], onDelete: SetNull)
+}
+
+model AuditLog {
+  id        String       @id @default(cuid())
+  claimId   String
+  actorId   String?
+  action    AuditAction
+  oldStatus ClaimStatus?
+  newStatus ClaimStatus?
+  metadata  Json?
+  createdAt DateTime     @default(now())
+
+  claim Claim @relation(fields: [claimId], references: [id], onDelete: Cascade)
+  actor User? @relation("AuditLogActor", fields: [actorId], references: [id])
 }

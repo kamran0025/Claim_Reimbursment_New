@@ -6,6 +6,8 @@ import { errorMiddleware } from './middleware/errorMiddleware.ts';
 import cookieParser from 'cookie-parser';
 import { authRouter } from './routes/auth.ts';
 import { usersRouter } from './routes/users.ts';
+import { claimsRouter } from './routes/claims.ts';
+import { dashboardsRouter } from './routes/dashboards.ts';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -22,6 +24,9 @@ app.get('/healthcheck', (req, res) => {
 
 app.use('/auth', authRouter);
 app.use('/users', usersRouter);
+app.use('/claims', claimsRouter);
+app.use('/dashboards', dashboardsRouter);
+
 
 app.listen(PORT, () => {
   logger.info(`Server is running on port ${PORT}`);
