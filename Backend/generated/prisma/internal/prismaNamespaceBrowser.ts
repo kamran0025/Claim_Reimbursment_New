@@ -17,8 +17,8 @@
 
 import * as runtime from "@prisma/client/runtime/index-browser"
 
-export type * from '../models.js'
-export type * from './prismaNamespace.js'
+export type * from '../models.ts'
+export type * from './prismaNamespace.ts'
 
 export const Decimal = runtime.Decimal
 
@@ -51,7 +51,13 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
-  User: 'User'
+  User: 'User',
+  Claim: 'Claim',
+  ExpenseCategory: 'ExpenseCategory',
+  ClaimItem: 'ClaimItem',
+  Receipt: 'Receipt',
+  ClaimMessage: 'ClaimMessage',
+  AuditLog: 'AuditLog'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -84,6 +90,99 @@ export const UserScalarFieldEnum = {
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
 
 
+export const ClaimScalarFieldEnum = {
+  id: 'id',
+  claimantId: 'claimantId',
+  title: 'title',
+  status: 'status',
+  assignedApproverId: 'assignedApproverId',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  approverApprovedById: 'approverApprovedById',
+  approverApprovedAt: 'approverApprovedAt',
+  rejectionReson: 'rejectionReson',
+  rejectedById: 'rejectedById',
+  rejectedAt: 'rejectedAt',
+  submittedAt: 'submittedAt',
+  submissionCycle: 'submissionCycle',
+  assignedAt: 'assignedAt',
+  lastRemindedAt: 'lastRemindedAt',
+  reminderCount: 'reminderCount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClaimScalarFieldEnum = (typeof ClaimScalarFieldEnum)[keyof typeof ClaimScalarFieldEnum]
+
+
+export const ExpenseCategoryScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  maxAmount: 'maxAmount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ExpenseCategoryScalarFieldEnum = (typeof ExpenseCategoryScalarFieldEnum)[keyof typeof ExpenseCategoryScalarFieldEnum]
+
+
+export const ClaimItemScalarFieldEnum = {
+  id: 'id',
+  claimId: 'claimId',
+  expenseDate: 'expenseDate',
+  categoryId: 'categoryId',
+  categoryLimit: 'categoryLimit',
+  description: 'description',
+  amount: 'amount',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ClaimItemScalarFieldEnum = (typeof ClaimItemScalarFieldEnum)[keyof typeof ClaimItemScalarFieldEnum]
+
+
+export const ReceiptScalarFieldEnum = {
+  id: 'id',
+  claimId: 'claimId',
+  claimItemId: 'claimItemId',
+  fileName: 'fileName',
+  mimeType: 'mimeType',
+  fileSize: 'fileSize',
+  storagePath: 'storagePath',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type ReceiptScalarFieldEnum = (typeof ReceiptScalarFieldEnum)[keyof typeof ReceiptScalarFieldEnum]
+
+
+export const ClaimMessageScalarFieldEnum = {
+  id: 'id',
+  claimId: 'claimId',
+  senderId: 'senderId',
+  type: 'type',
+  message: 'message',
+  attachedReceiptId: 'attachedReceiptId',
+  createdAt: 'createdAt'
+} as const
+
+export type ClaimMessageScalarFieldEnum = (typeof ClaimMessageScalarFieldEnum)[keyof typeof ClaimMessageScalarFieldEnum]
+
+
+export const AuditLogScalarFieldEnum = {
+  id: 'id',
+  claimId: 'claimId',
+  actorId: 'actorId',
+  action: 'action',
+  oldStatus: 'oldStatus',
+  newStatus: 'newStatus',
+  metadata: 'metadata',
+  createdAt: 'createdAt'
+} as const
+
+export type AuditLogScalarFieldEnum = (typeof AuditLogScalarFieldEnum)[keyof typeof AuditLogScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -92,10 +191,35 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
 } as const
 
 export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const NullsOrder = {
+  first: 'first',
+  last: 'last'
+} as const
+
+export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

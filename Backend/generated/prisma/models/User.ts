@@ -9,8 +9,8 @@
  * 🟢 You can import this file directly.
  */
 import type * as runtime from "@prisma/client/runtime/client"
-import type * as $Enums from "../enums.js"
-import type * as Prisma from "../internal/prismaNamespace.js"
+import type * as $Enums from "../enums.ts"
+import type * as Prisma from "../internal/prismaNamespace.ts"
 
 /**
  * Model User
@@ -206,6 +206,14 @@ export type UserWhereInput = {
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  claimsFiled?: Prisma.ClaimListRelationFilter
+  claimsAssigned?: Prisma.ClaimListRelationFilter
+  claimsDecided?: Prisma.ClaimListRelationFilter
+  claimsEscalated?: Prisma.ClaimListRelationFilter
+  claimsRejected?: Prisma.ClaimListRelationFilter
+  receiptsUploaded?: Prisma.ReceiptListRelationFilter
+  messagesSent?: Prisma.ClaimMessageListRelationFilter
+  auditLogsActed?: Prisma.AuditLogListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -217,6 +225,14 @@ export type UserOrderByWithRelationInput = {
   isActive?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  claimsFiled?: Prisma.ClaimOrderByRelationAggregateInput
+  claimsAssigned?: Prisma.ClaimOrderByRelationAggregateInput
+  claimsDecided?: Prisma.ClaimOrderByRelationAggregateInput
+  claimsEscalated?: Prisma.ClaimOrderByRelationAggregateInput
+  claimsRejected?: Prisma.ClaimOrderByRelationAggregateInput
+  receiptsUploaded?: Prisma.ReceiptOrderByRelationAggregateInput
+  messagesSent?: Prisma.ClaimMessageOrderByRelationAggregateInput
+  auditLogsActed?: Prisma.AuditLogOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -231,6 +247,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   isActive?: Prisma.BoolFilter<"User"> | boolean
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  claimsFiled?: Prisma.ClaimListRelationFilter
+  claimsAssigned?: Prisma.ClaimListRelationFilter
+  claimsDecided?: Prisma.ClaimListRelationFilter
+  claimsEscalated?: Prisma.ClaimListRelationFilter
+  claimsRejected?: Prisma.ClaimListRelationFilter
+  receiptsUploaded?: Prisma.ReceiptListRelationFilter
+  messagesSent?: Prisma.ClaimMessageListRelationFilter
+  auditLogsActed?: Prisma.AuditLogListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -270,6 +294,14 @@ export type UserCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -281,6 +313,14 @@ export type UserUncheckedCreateInput = {
   isActive?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
 
 export type UserUpdateInput = {
@@ -292,6 +332,14 @@ export type UserUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -303,6 +351,14 @@ export type UserUncheckedUpdateInput = {
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -371,6 +427,16 @@ export type UserMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
+export type UserScalarRelationFilter = {
+  is?: Prisma.UserWhereInput
+  isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
+}
+
 export type StringFieldUpdateOperationsInput = {
   set?: string
 }
@@ -387,6 +453,926 @@ export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
 }
 
+export type UserCreateNestedOneWithoutClaimsFiledInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsFiledInput, Prisma.UserUncheckedCreateWithoutClaimsFiledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsFiledInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClaimsAssignedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsAssignedInput, Prisma.UserUncheckedCreateWithoutClaimsAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsAssignedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClaimsDecidedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsDecidedInput, Prisma.UserUncheckedCreateWithoutClaimsDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsDecidedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClaimsEscalatedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsEscalatedInput, Prisma.UserUncheckedCreateWithoutClaimsEscalatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsEscalatedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutClaimsRejectedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsRejectedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutClaimsFiledNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsFiledInput, Prisma.UserUncheckedCreateWithoutClaimsFiledInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsFiledInput
+  upsert?: Prisma.UserUpsertWithoutClaimsFiledInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsFiledInput, Prisma.UserUpdateWithoutClaimsFiledInput>, Prisma.UserUncheckedUpdateWithoutClaimsFiledInput>
+}
+
+export type UserUpdateOneWithoutClaimsAssignedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsAssignedInput, Prisma.UserUncheckedCreateWithoutClaimsAssignedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsAssignedInput
+  upsert?: Prisma.UserUpsertWithoutClaimsAssignedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsAssignedInput, Prisma.UserUpdateWithoutClaimsAssignedInput>, Prisma.UserUncheckedUpdateWithoutClaimsAssignedInput>
+}
+
+export type UserUpdateOneWithoutClaimsDecidedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsDecidedInput, Prisma.UserUncheckedCreateWithoutClaimsDecidedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsDecidedInput
+  upsert?: Prisma.UserUpsertWithoutClaimsDecidedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsDecidedInput, Prisma.UserUpdateWithoutClaimsDecidedInput>, Prisma.UserUncheckedUpdateWithoutClaimsDecidedInput>
+}
+
+export type UserUpdateOneWithoutClaimsEscalatedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsEscalatedInput, Prisma.UserUncheckedCreateWithoutClaimsEscalatedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsEscalatedInput
+  upsert?: Prisma.UserUpsertWithoutClaimsEscalatedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsEscalatedInput, Prisma.UserUpdateWithoutClaimsEscalatedInput>, Prisma.UserUncheckedUpdateWithoutClaimsEscalatedInput>
+}
+
+export type UserUpdateOneWithoutClaimsRejectedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsRejectedInput
+  upsert?: Prisma.UserUpsertWithoutClaimsRejectedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsRejectedInput, Prisma.UserUpdateWithoutClaimsRejectedInput>, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
+}
+
+export type UserCreateNestedOneWithoutReceiptsUploadedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceiptsUploadedInput, Prisma.UserUncheckedCreateWithoutReceiptsUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceiptsUploadedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutReceiptsUploadedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutReceiptsUploadedInput, Prisma.UserUncheckedCreateWithoutReceiptsUploadedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutReceiptsUploadedInput
+  upsert?: Prisma.UserUpsertWithoutReceiptsUploadedInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutReceiptsUploadedInput, Prisma.UserUpdateWithoutReceiptsUploadedInput>, Prisma.UserUncheckedUpdateWithoutReceiptsUploadedInput>
+}
+
+export type UserCreateNestedOneWithoutMessagesSentInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesSentInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutMessagesSentNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutMessagesSentInput
+  upsert?: Prisma.UserUpsertWithoutMessagesSentInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutMessagesSentInput, Prisma.UserUpdateWithoutMessagesSentInput>, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+}
+
+export type UserCreateNestedOneWithoutAuditLogsActedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsActedInput, Prisma.UserUncheckedCreateWithoutAuditLogsActedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsActedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneWithoutAuditLogsActedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsActedInput, Prisma.UserUncheckedCreateWithoutAuditLogsActedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditLogsActedInput
+  upsert?: Prisma.UserUpsertWithoutAuditLogsActedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsActedInput, Prisma.UserUpdateWithoutAuditLogsActedInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsActedInput>
+}
+
+export type UserCreateWithoutClaimsFiledInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutClaimsFiledInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutClaimsFiledInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsFiledInput, Prisma.UserUncheckedCreateWithoutClaimsFiledInput>
+}
+
+export type UserCreateWithoutClaimsAssignedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutClaimsAssignedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutClaimsAssignedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsAssignedInput, Prisma.UserUncheckedCreateWithoutClaimsAssignedInput>
+}
+
+export type UserCreateWithoutClaimsDecidedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutClaimsDecidedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutClaimsDecidedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsDecidedInput, Prisma.UserUncheckedCreateWithoutClaimsDecidedInput>
+}
+
+export type UserCreateWithoutClaimsEscalatedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutClaimsEscalatedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutClaimsEscalatedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsEscalatedInput, Prisma.UserUncheckedCreateWithoutClaimsEscalatedInput>
+}
+
+export type UserCreateWithoutClaimsRejectedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutClaimsRejectedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutClaimsRejectedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
+}
+
+export type UserUpsertWithoutClaimsFiledInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsFiledInput, Prisma.UserUncheckedUpdateWithoutClaimsFiledInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsFiledInput, Prisma.UserUncheckedCreateWithoutClaimsFiledInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClaimsFiledInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsFiledInput, Prisma.UserUncheckedUpdateWithoutClaimsFiledInput>
+}
+
+export type UserUpdateWithoutClaimsFiledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClaimsFiledInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutClaimsAssignedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsAssignedInput, Prisma.UserUncheckedUpdateWithoutClaimsAssignedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsAssignedInput, Prisma.UserUncheckedCreateWithoutClaimsAssignedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClaimsAssignedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsAssignedInput, Prisma.UserUncheckedUpdateWithoutClaimsAssignedInput>
+}
+
+export type UserUpdateWithoutClaimsAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClaimsAssignedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutClaimsDecidedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsDecidedInput, Prisma.UserUncheckedUpdateWithoutClaimsDecidedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsDecidedInput, Prisma.UserUncheckedCreateWithoutClaimsDecidedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClaimsDecidedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsDecidedInput, Prisma.UserUncheckedUpdateWithoutClaimsDecidedInput>
+}
+
+export type UserUpdateWithoutClaimsDecidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClaimsDecidedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutClaimsEscalatedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsEscalatedInput, Prisma.UserUncheckedUpdateWithoutClaimsEscalatedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsEscalatedInput, Prisma.UserUncheckedCreateWithoutClaimsEscalatedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClaimsEscalatedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsEscalatedInput, Prisma.UserUncheckedUpdateWithoutClaimsEscalatedInput>
+}
+
+export type UserUpdateWithoutClaimsEscalatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClaimsEscalatedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserUpsertWithoutClaimsRejectedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsRejectedInput, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutClaimsRejectedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsRejectedInput, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
+}
+
+export type UserUpdateWithoutClaimsRejectedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutClaimsRejectedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutReceiptsUploadedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutReceiptsUploadedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutReceiptsUploadedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceiptsUploadedInput, Prisma.UserUncheckedCreateWithoutReceiptsUploadedInput>
+}
+
+export type UserUpsertWithoutReceiptsUploadedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutReceiptsUploadedInput, Prisma.UserUncheckedUpdateWithoutReceiptsUploadedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutReceiptsUploadedInput, Prisma.UserUncheckedCreateWithoutReceiptsUploadedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutReceiptsUploadedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutReceiptsUploadedInput, Prisma.UserUncheckedUpdateWithoutReceiptsUploadedInput>
+}
+
+export type UserUpdateWithoutReceiptsUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutReceiptsUploadedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutMessagesSentInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutMessagesSentInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutMessagesSentInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+}
+
+export type UserUpsertWithoutMessagesSentInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutMessagesSentInput, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutMessagesSentInput, Prisma.UserUncheckedCreateWithoutMessagesSentInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutMessagesSentInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutMessagesSentInput, Prisma.UserUncheckedUpdateWithoutMessagesSentInput>
+}
+
+export type UserUpdateWithoutMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutMessagesSentInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
+}
+
+export type UserCreateWithoutAuditLogsActedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
+}
+
+export type UserUncheckedCreateWithoutAuditLogsActedInput = {
+  id?: string
+  name: string
+  email: string
+  passwordHash: string
+  role: $Enums.Role
+  isActive?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
+  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
+  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
+  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
+  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
+  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
+}
+
+export type UserCreateOrConnectWithoutAuditLogsActedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsActedInput, Prisma.UserUncheckedCreateWithoutAuditLogsActedInput>
+}
+
+export type UserUpsertWithoutAuditLogsActedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsActedInput, Prisma.UserUncheckedUpdateWithoutAuditLogsActedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditLogsActedInput, Prisma.UserUncheckedCreateWithoutAuditLogsActedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditLogsActedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditLogsActedInput, Prisma.UserUncheckedUpdateWithoutAuditLogsActedInput>
+}
+
+export type UserUpdateWithoutAuditLogsActedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditLogsActedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
+  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
+  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
+  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
+  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
+  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
+  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
+}
+
+
+/**
+ * Count Type UserCountOutputType
+ */
+
+export type UserCountOutputType = {
+  claimsFiled: number
+  claimsAssigned: number
+  claimsDecided: number
+  claimsEscalated: number
+  claimsRejected: number
+  receiptsUploaded: number
+  messagesSent: number
+  auditLogsActed: number
+}
+
+export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  claimsFiled?: boolean | UserCountOutputTypeCountClaimsFiledArgs
+  claimsAssigned?: boolean | UserCountOutputTypeCountClaimsAssignedArgs
+  claimsDecided?: boolean | UserCountOutputTypeCountClaimsDecidedArgs
+  claimsEscalated?: boolean | UserCountOutputTypeCountClaimsEscalatedArgs
+  claimsRejected?: boolean | UserCountOutputTypeCountClaimsRejectedArgs
+  receiptsUploaded?: boolean | UserCountOutputTypeCountReceiptsUploadedArgs
+  messagesSent?: boolean | UserCountOutputTypeCountMessagesSentArgs
+  auditLogsActed?: boolean | UserCountOutputTypeCountAuditLogsActedArgs
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the UserCountOutputType
+   */
+  select?: Prisma.UserCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClaimsFiledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClaimsAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClaimsDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClaimsEscalatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountClaimsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountReceiptsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ReceiptWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountMessagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ClaimMessageWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditLogsActedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AuditLogWhereInput
+}
 
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -398,6 +1384,15 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   isActive?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  claimsFiled?: boolean | Prisma.User$claimsFiledArgs<ExtArgs>
+  claimsAssigned?: boolean | Prisma.User$claimsAssignedArgs<ExtArgs>
+  claimsDecided?: boolean | Prisma.User$claimsDecidedArgs<ExtArgs>
+  claimsEscalated?: boolean | Prisma.User$claimsEscalatedArgs<ExtArgs>
+  claimsRejected?: boolean | Prisma.User$claimsRejectedArgs<ExtArgs>
+  receiptsUploaded?: boolean | Prisma.User$receiptsUploadedArgs<ExtArgs>
+  messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
+  auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
 export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -434,10 +1429,32 @@ export type UserSelectScalar = {
 }
 
 export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "email" | "passwordHash" | "role" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  claimsFiled?: boolean | Prisma.User$claimsFiledArgs<ExtArgs>
+  claimsAssigned?: boolean | Prisma.User$claimsAssignedArgs<ExtArgs>
+  claimsDecided?: boolean | Prisma.User$claimsDecidedArgs<ExtArgs>
+  claimsEscalated?: boolean | Prisma.User$claimsEscalatedArgs<ExtArgs>
+  claimsRejected?: boolean | Prisma.User$claimsRejectedArgs<ExtArgs>
+  receiptsUploaded?: boolean | Prisma.User$receiptsUploadedArgs<ExtArgs>
+  messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
+  auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
+  _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
+}
+export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
+export type UserIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "User"
-  objects: {}
+  objects: {
+    claimsFiled: Prisma.$ClaimPayload<ExtArgs>[]
+    claimsAssigned: Prisma.$ClaimPayload<ExtArgs>[]
+    claimsDecided: Prisma.$ClaimPayload<ExtArgs>[]
+    claimsEscalated: Prisma.$ClaimPayload<ExtArgs>[]
+    claimsRejected: Prisma.$ClaimPayload<ExtArgs>[]
+    receiptsUploaded: Prisma.$ReceiptPayload<ExtArgs>[]
+    messagesSent: Prisma.$ClaimMessagePayload<ExtArgs>[]
+    auditLogsActed: Prisma.$AuditLogPayload<ExtArgs>[]
+  }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     name: string
@@ -841,6 +1858,14 @@ readonly fields: UserFieldRefs;
  */
 export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  claimsFiled<T extends Prisma.User$claimsFiledArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsFiledArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  claimsAssigned<T extends Prisma.User$claimsAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  claimsDecided<T extends Prisma.User$claimsDecidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsDecidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  claimsEscalated<T extends Prisma.User$claimsEscalatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsEscalatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  claimsRejected<T extends Prisma.User$claimsRejectedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsRejectedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  receiptsUploaded<T extends Prisma.User$receiptsUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receiptsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  messagesSent<T extends Prisma.User$messagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditLogsActed<T extends Prisma.User$auditLogsActedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsActedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -895,6 +1920,10 @@ export type UserFindUniqueArgs<ExtArgs extends runtime.Types.Extensions.Internal
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -913,6 +1942,10 @@ export type UserFindUniqueOrThrowArgs<ExtArgs extends runtime.Types.Extensions.I
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where: Prisma.UserWhereUniqueInput
@@ -930,6 +1963,10 @@ export type UserFindFirstArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which User to fetch.
    */
@@ -979,6 +2016,10 @@ export type UserFindFirstOrThrowArgs<ExtArgs extends runtime.Types.Extensions.In
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter, which User to fetch.
    */
   where?: Prisma.UserWhereInput
@@ -1026,6 +2067,10 @@ export type UserFindManyArgs<ExtArgs extends runtime.Types.Extensions.InternalAr
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * Filter, which Users to fetch.
    */
@@ -1075,6 +2120,10 @@ export type UserCreateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The data needed to create a User.
    */
   data: Prisma.XOR<Prisma.UserCreateInput, Prisma.UserUncheckedCreateInput>
@@ -1122,6 +2171,10 @@ export type UserUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
   /**
    * The data needed to update a User.
    */
@@ -1189,6 +2242,10 @@ export type UserUpsertArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * The filter to search for the User to update in case it exists.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1215,6 +2272,10 @@ export type UserDeleteArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
   /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
+  /**
    * Filter which User to delete.
    */
   where: Prisma.UserWhereUniqueInput
@@ -1235,6 +2296,198 @@ export type UserDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
+ * User.claimsFiled
+ */
+export type User$claimsFiledArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Claim
+   */
+  select?: Prisma.ClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Claim
+   */
+  omit?: Prisma.ClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimInclude<ExtArgs> | null
+  where?: Prisma.ClaimWhereInput
+  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
+}
+
+/**
+ * User.claimsAssigned
+ */
+export type User$claimsAssignedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Claim
+   */
+  select?: Prisma.ClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Claim
+   */
+  omit?: Prisma.ClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimInclude<ExtArgs> | null
+  where?: Prisma.ClaimWhereInput
+  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
+}
+
+/**
+ * User.claimsDecided
+ */
+export type User$claimsDecidedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Claim
+   */
+  select?: Prisma.ClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Claim
+   */
+  omit?: Prisma.ClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimInclude<ExtArgs> | null
+  where?: Prisma.ClaimWhereInput
+  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
+}
+
+/**
+ * User.claimsEscalated
+ */
+export type User$claimsEscalatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Claim
+   */
+  select?: Prisma.ClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Claim
+   */
+  omit?: Prisma.ClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimInclude<ExtArgs> | null
+  where?: Prisma.ClaimWhereInput
+  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
+}
+
+/**
+ * User.claimsRejected
+ */
+export type User$claimsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Claim
+   */
+  select?: Prisma.ClaimSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Claim
+   */
+  omit?: Prisma.ClaimOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimInclude<ExtArgs> | null
+  where?: Prisma.ClaimWhereInput
+  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
+}
+
+/**
+ * User.receiptsUploaded
+ */
+export type User$receiptsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Receipt
+   */
+  select?: Prisma.ReceiptSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Receipt
+   */
+  omit?: Prisma.ReceiptOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ReceiptInclude<ExtArgs> | null
+  where?: Prisma.ReceiptWhereInput
+  orderBy?: Prisma.ReceiptOrderByWithRelationInput | Prisma.ReceiptOrderByWithRelationInput[]
+  cursor?: Prisma.ReceiptWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ReceiptScalarFieldEnum | Prisma.ReceiptScalarFieldEnum[]
+}
+
+/**
+ * User.messagesSent
+ */
+export type User$messagesSentArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ClaimMessage
+   */
+  select?: Prisma.ClaimMessageSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ClaimMessage
+   */
+  omit?: Prisma.ClaimMessageOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ClaimMessageInclude<ExtArgs> | null
+  where?: Prisma.ClaimMessageWhereInput
+  orderBy?: Prisma.ClaimMessageOrderByWithRelationInput | Prisma.ClaimMessageOrderByWithRelationInput[]
+  cursor?: Prisma.ClaimMessageWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ClaimMessageScalarFieldEnum | Prisma.ClaimMessageScalarFieldEnum[]
+}
+
+/**
+ * User.auditLogsActed
+ */
+export type User$auditLogsActedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AuditLog
+   */
+  select?: Prisma.AuditLogSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AuditLog
+   */
+  omit?: Prisma.AuditLogOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AuditLogInclude<ExtArgs> | null
+  where?: Prisma.AuditLogWhereInput
+  orderBy?: Prisma.AuditLogOrderByWithRelationInput | Prisma.AuditLogOrderByWithRelationInput[]
+  cursor?: Prisma.AuditLogWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AuditLogScalarFieldEnum | Prisma.AuditLogScalarFieldEnum[]
+}
+
+/**
  * User without action
  */
 export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1246,4 +2499,8 @@ export type UserDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArg
    * Omit specific fields from the User
    */
   omit?: Prisma.UserOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.UserInclude<ExtArgs> | null
 }

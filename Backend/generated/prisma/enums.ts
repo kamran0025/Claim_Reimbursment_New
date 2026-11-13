@@ -16,3 +16,48 @@ export const Role = {
 } as const
 
 export type Role = (typeof Role)[keyof typeof Role]
+
+
+export const ClaimStatus = {
+  DRAFT: 'DRAFT',
+  PENDING_APPROVAL: 'PENDING_APPROVAL',
+  PENDING_FINANCE_APPROVAL: 'PENDING_FINANCE_APPROVAL',
+  INFO_REQUESTED: 'INFO_REQUESTED',
+  REJECTED: 'REJECTED',
+  APPROVED: 'APPROVED',
+  CANCELLED: 'CANCELLED'
+} as const
+
+export type ClaimStatus = (typeof ClaimStatus)[keyof typeof ClaimStatus]
+
+
+export const ClaimMessageType = {
+  INFO_REQUEST: 'INFO_REQUEST',
+  RESPONSE: 'RESPONSE',
+  APPROVER_CHANGED: 'APPROVER_CHANGED'
+} as const
+
+export type ClaimMessageType = (typeof ClaimMessageType)[keyof typeof ClaimMessageType]
+
+
+export const AuditAction = {
+  CLAIM_CREATED: 'CLAIM_CREATED',
+  CLAIM_UPDATED: 'CLAIM_UPDATED',
+  ITEM_ADDED: 'ITEM_ADDED',
+  ITEM_UPDATED: 'ITEM_UPDATED',
+  ITEM_DELETED: 'ITEM_DELETED',
+  RECEIPT_UPLOADED: 'RECEIPT_UPLOADED',
+  RECEIPT_DELETED: 'RECEIPT_DELETED',
+  CLAIM_SUBMITTED: 'CLAIM_SUBMITTED',
+  CLAIM_RESUBMITTED: 'CLAIM_RESUBMITTED',
+  CLAIM_CANCELLED: 'CLAIM_CANCELLED',
+  CLAIM_INFO_REQUESTED: 'CLAIM_INFO_REQUESTED',
+  CLAIM_INFO_RESPONDED: 'CLAIM_INFO_RESPONDED',
+  CLAIM_ESCALATED: 'CLAIM_ESCALATED',
+  CLAIM_APPROVED: 'CLAIM_APPROVED',
+  CLAIM_REJECTED: 'CLAIM_REJECTED',
+  CLAIM_REASSIGNED: 'CLAIM_REASSIGNED',
+  APPROVAL_REMINDER_SENT: 'APPROVAL_REMINDER_SENT'
+} as const
+
+export type AuditAction = (typeof AuditAction)[keyof typeof AuditAction]

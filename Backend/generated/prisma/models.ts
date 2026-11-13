@@ -8,5 +8,11 @@
  *
  * 🟢 You can import this file directly.
  */
-export type * from './models/User.js'
-export type * from './commonInputTypes.js'
+export type * from './models/User.ts'
+export type * from './models/Claim.ts'
+export type * from './models/ExpenseCategory.ts'
+export type * from './models/ClaimItem.ts'
+export type * from './models/Receipt.ts'
+export type * from './models/ClaimMessage.ts'
+export type * from './models/AuditLog.ts'
+export type * from './commonInputTypes.ts'
