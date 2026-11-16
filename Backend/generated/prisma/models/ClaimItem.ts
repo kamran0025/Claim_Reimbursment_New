@@ -43,6 +43,7 @@ export type ClaimItemMinAggregateOutputType = {
   categoryId: string | null
   categoryLimit: runtime.Decimal | null
   description: string | null
+  merchant: string | null
   amount: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -55,6 +56,7 @@ export type ClaimItemMaxAggregateOutputType = {
   categoryId: string | null
   categoryLimit: runtime.Decimal | null
   description: string | null
+  merchant: string | null
   amount: runtime.Decimal | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -67,6 +69,7 @@ export type ClaimItemCountAggregateOutputType = {
   categoryId: number
   categoryLimit: number
   description: number
+  merchant: number
   amount: number
   createdAt: number
   updatedAt: number
@@ -91,6 +94,7 @@ export type ClaimItemMinAggregateInputType = {
   categoryId?: true
   categoryLimit?: true
   description?: true
+  merchant?: true
   amount?: true
   createdAt?: true
   updatedAt?: true
@@ -103,6 +107,7 @@ export type ClaimItemMaxAggregateInputType = {
   categoryId?: true
   categoryLimit?: true
   description?: true
+  merchant?: true
   amount?: true
   createdAt?: true
   updatedAt?: true
@@ -115,6 +120,7 @@ export type ClaimItemCountAggregateInputType = {
   categoryId?: true
   categoryLimit?: true
   description?: true
+  merchant?: true
   amount?: true
   createdAt?: true
   updatedAt?: true
@@ -214,6 +220,7 @@ export type ClaimItemGroupByOutputType = {
   categoryId: string
   categoryLimit: runtime.Decimal | null
   description: string
+  merchant: string | null
   amount: runtime.Decimal
   createdAt: Date
   updatedAt: Date
@@ -249,6 +256,7 @@ export type ClaimItemWhereInput = {
   categoryId?: Prisma.StringFilter<"ClaimItem"> | string
   categoryLimit?: Prisma.DecimalNullableFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFilter<"ClaimItem"> | string
+  merchant?: Prisma.StringNullableFilter<"ClaimItem"> | string | null
   amount?: Prisma.DecimalFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
@@ -264,6 +272,7 @@ export type ClaimItemOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   categoryLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
+  merchant?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -282,6 +291,7 @@ export type ClaimItemWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"ClaimItem"> | string
   categoryLimit?: Prisma.DecimalNullableFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFilter<"ClaimItem"> | string
+  merchant?: Prisma.StringNullableFilter<"ClaimItem"> | string | null
   amount?: Prisma.DecimalFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
@@ -297,6 +307,7 @@ export type ClaimItemOrderByWithAggregationInput = {
   categoryId?: Prisma.SortOrder
   categoryLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   description?: Prisma.SortOrder
+  merchant?: Prisma.SortOrderInput | Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -317,6 +328,7 @@ export type ClaimItemScalarWhereWithAggregatesInput = {
   categoryId?: Prisma.StringWithAggregatesFilter<"ClaimItem"> | string
   categoryLimit?: Prisma.DecimalNullableWithAggregatesFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringWithAggregatesFilter<"ClaimItem"> | string
+  merchant?: Prisma.StringNullableWithAggregatesFilter<"ClaimItem"> | string | null
   amount?: Prisma.DecimalWithAggregatesFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"ClaimItem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"ClaimItem"> | Date | string
@@ -327,6 +339,7 @@ export type ClaimItemCreateInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -342,6 +355,7 @@ export type ClaimItemUncheckedCreateInput = {
   categoryId: string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -353,6 +367,7 @@ export type ClaimItemUpdateInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -368,6 +383,7 @@ export type ClaimItemUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -381,6 +397,7 @@ export type ClaimItemCreateManyInput = {
   categoryId: string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -391,6 +408,7 @@ export type ClaimItemUpdateManyMutationInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,6 +421,7 @@ export type ClaimItemUncheckedUpdateManyInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -425,6 +444,7 @@ export type ClaimItemCountOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   categoryLimit?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  merchant?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -442,6 +462,7 @@ export type ClaimItemMaxOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   categoryLimit?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  merchant?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -454,6 +475,7 @@ export type ClaimItemMinOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   categoryLimit?: Prisma.SortOrder
   description?: Prisma.SortOrder
+  merchant?: Prisma.SortOrder
   amount?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -553,14 +575,6 @@ export type ClaimItemUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ClaimItemScalarWhereInput | Prisma.ClaimItemScalarWhereInput[]
 }
 
-export type DecimalFieldUpdateOperationsInput = {
-  set?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
-}
-
 export type ClaimItemCreateNestedOneWithoutReceiptsInput = {
   create?: Prisma.XOR<Prisma.ClaimItemCreateWithoutReceiptsInput, Prisma.ClaimItemUncheckedCreateWithoutReceiptsInput>
   connectOrCreate?: Prisma.ClaimItemCreateOrConnectWithoutReceiptsInput
@@ -582,6 +596,7 @@ export type ClaimItemCreateWithoutClaimInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -595,6 +610,7 @@ export type ClaimItemUncheckedCreateWithoutClaimInput = {
   categoryId: string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -637,6 +653,7 @@ export type ClaimItemScalarWhereInput = {
   categoryId?: Prisma.StringFilter<"ClaimItem"> | string
   categoryLimit?: Prisma.DecimalNullableFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFilter<"ClaimItem"> | string
+  merchant?: Prisma.StringNullableFilter<"ClaimItem"> | string | null
   amount?: Prisma.DecimalFilter<"ClaimItem"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"ClaimItem"> | Date | string
@@ -647,6 +664,7 @@ export type ClaimItemCreateWithoutCategoryInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -660,6 +678,7 @@ export type ClaimItemUncheckedCreateWithoutCategoryInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -697,6 +716,7 @@ export type ClaimItemCreateWithoutReceiptsInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -711,6 +731,7 @@ export type ClaimItemUncheckedCreateWithoutReceiptsInput = {
   categoryId: string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -737,6 +758,7 @@ export type ClaimItemUpdateWithoutReceiptsInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -751,6 +773,7 @@ export type ClaimItemUncheckedUpdateWithoutReceiptsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -762,6 +785,7 @@ export type ClaimItemCreateManyClaimInput = {
   categoryId: string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -772,6 +796,7 @@ export type ClaimItemUpdateWithoutClaimInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -785,6 +810,7 @@ export type ClaimItemUncheckedUpdateWithoutClaimInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -797,6 +823,7 @@ export type ClaimItemUncheckedUpdateManyWithoutClaimInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -808,6 +835,7 @@ export type ClaimItemCreateManyCategoryInput = {
   expenseDate: Date | string
   categoryLimit?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description: string
+  merchant?: string | null
   amount: runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -818,6 +846,7 @@ export type ClaimItemUpdateWithoutCategoryInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -831,6 +860,7 @@ export type ClaimItemUncheckedUpdateWithoutCategoryInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -843,6 +873,7 @@ export type ClaimItemUncheckedUpdateManyWithoutCategoryInput = {
   expenseDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   categoryLimit?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   description?: Prisma.StringFieldUpdateOperationsInput | string
+  merchant?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   amount?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -886,6 +917,7 @@ export type ClaimItemSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   categoryId?: boolean
   categoryLimit?: boolean
   description?: boolean
+  merchant?: boolean
   amount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -902,6 +934,7 @@ export type ClaimItemSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   categoryId?: boolean
   categoryLimit?: boolean
   description?: boolean
+  merchant?: boolean
   amount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -916,6 +949,7 @@ export type ClaimItemSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   categoryId?: boolean
   categoryLimit?: boolean
   description?: boolean
+  merchant?: boolean
   amount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -930,12 +964,13 @@ export type ClaimItemSelectScalar = {
   categoryId?: boolean
   categoryLimit?: boolean
   description?: boolean
+  merchant?: boolean
   amount?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ClaimItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "claimId" | "expenseDate" | "categoryId" | "categoryLimit" | "description" | "amount" | "createdAt" | "updatedAt", ExtArgs["result"]["claimItem"]>
+export type ClaimItemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "claimId" | "expenseDate" | "categoryId" | "categoryLimit" | "description" | "merchant" | "amount" | "createdAt" | "updatedAt", ExtArgs["result"]["claimItem"]>
 export type ClaimItemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   claim?: boolean | Prisma.ClaimDefaultArgs<ExtArgs>
   category?: boolean | Prisma.ExpenseCategoryDefaultArgs<ExtArgs>
@@ -965,6 +1000,7 @@ export type $ClaimItemPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     categoryId: string
     categoryLimit: runtime.Decimal | null
     description: string
+    merchant: string | null
     amount: runtime.Decimal
     createdAt: Date
     updatedAt: Date
@@ -1400,6 +1436,7 @@ export interface ClaimItemFieldRefs {
   readonly categoryId: Prisma.FieldRef<"ClaimItem", 'String'>
   readonly categoryLimit: Prisma.FieldRef<"ClaimItem", 'Decimal'>
   readonly description: Prisma.FieldRef<"ClaimItem", 'String'>
+  readonly merchant: Prisma.FieldRef<"ClaimItem", 'String'>
   readonly amount: Prisma.FieldRef<"ClaimItem", 'Decimal'>
   readonly createdAt: Prisma.FieldRef<"ClaimItem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"ClaimItem", 'DateTime'>

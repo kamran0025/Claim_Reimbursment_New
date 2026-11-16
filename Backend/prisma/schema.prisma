@@ -82,10 +82,10 @@ model Claim {
   assignedApproverId String?
   decidedById        String? //	The final decision: whoever closed the claim, whether by approving or rejecting.
   decidedAt          DateTime?
-
+  total                Decimal     @default(0) @db.Decimal(10, 2)
   approverApprovedById String? // The approver who approved the claim, if applicable. Means we have hierarchy of approvers, and the claim was approved by one of them.
   approverApprovedAt   DateTime?
-  rejectionReson       String?
+  rejectionReason       String?
   rejectedById         String?
   rejectedAt           DateTime?
   submittedAt          DateTime?
@@ -124,6 +124,7 @@ model ClaimItem {
   categoryId    String
   categoryLimit Decimal? @db.Decimal(10, 2)
   description   String
+  merchant      String?
   amount        Decimal  @db.Decimal(10, 2)
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt

@@ -1002,9 +1002,10 @@ export const ClaimScalarFieldEnum = {
   assignedApproverId: 'assignedApproverId',
   decidedById: 'decidedById',
   decidedAt: 'decidedAt',
+  total: 'total',
   approverApprovedById: 'approverApprovedById',
   approverApprovedAt: 'approverApprovedAt',
-  rejectionReson: 'rejectionReson',
+  rejectionReason: 'rejectionReason',
   rejectedById: 'rejectedById',
   rejectedAt: 'rejectedAt',
   submittedAt: 'submittedAt',
@@ -1037,6 +1038,7 @@ export const ClaimItemScalarFieldEnum = {
   categoryId: 'categoryId',
   categoryLimit: 'categoryLimit',
   description: 'description',
+  merchant: 'merchant',
   amount: 'amount',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1198,20 +1200,6 @@ export type ListEnumClaimStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$
 
 
 /**
- * Reference to a field of type 'Int'
- */
-export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
-    
-
-
-/**
- * Reference to a field of type 'Int[]'
- */
-export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
-    
-
-
-/**
  * Reference to a field of type 'Decimal'
  */
 export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
@@ -1222,6 +1210,20 @@ export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel,
  * Reference to a field of type 'Decimal[]'
  */
 export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Int'
+ */
+export type IntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int'>
+    
+
+
+/**
+ * Reference to a field of type 'Int[]'
+ */
+export type ListIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Int[]'>
     
 
 
