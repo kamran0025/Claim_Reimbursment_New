@@ -102,3 +102,13 @@ export function serializeMessage(message: MessageWithRelations) {
     attachedReceipt: message.attachedReceipt ? serializeReceipt(message.attachedReceipt) : message.attachedReceiptId ? undefined : null,
   };
 }
+
+export function serializeExpenseCategory(category: ExpenseCategory) {
+  return {
+    id: category.id,
+    name: category.name,
+    maxAmount: category.maxAmount == null ? null : Number(category.maxAmount),
+    createdAt: category.createdAt.toISOString(),
+    updatedAt: category.updatedAt.toISOString(),
+  };
+}

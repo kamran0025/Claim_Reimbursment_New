@@ -11,7 +11,7 @@ export interface ClaimantDashboard {
 }
 
 export function getClaimantDashboard(): Promise<ClaimantDashboard> {
-  return request<ClaimantDashboard>({ method: 'GET', url: '/dashboards/claimant' });
+  return request<ClaimantDashboard>({ method: 'GET', url: '/dashboards' });
 }
 
 export interface ApproverDashboard {
@@ -26,7 +26,7 @@ export interface ApproverDashboard {
 }
 
 export function getApproverDashboard(): Promise<ApproverDashboard> {
-  return request<ApproverDashboard>({ method: 'GET', url: '/dashboards/approver' });
+  return request<ApproverDashboard>({ method: 'GET', url: '/dashboards' });
 }
 
 export interface FinanceDashboard {
@@ -36,5 +36,5 @@ export interface FinanceDashboard {
 }
 
 export function getFinanceDashboard(): Promise<FinanceDashboard> {
-  return request<FinanceDashboard>({ method: 'GET', url: '/dashboards/finance' });
+  return request<FinanceDashboard>({ method: 'GET', url: '/dashboards' });
 }

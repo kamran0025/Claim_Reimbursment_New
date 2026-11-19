@@ -1,5 +1,6 @@
 import type { Prisma } from "../../generated/prisma/client.ts";
 import { prisma } from "../lib/prisma.ts";
+import { assertClaimAccess, type ScopeUser } from "./claimScope.ts";
 import { ApiError, ErrorCode } from "./error.ts";
 import { serializeClaim, serializeClaimItem, serializeReceipt, serializeMessage } from "./serializers.ts";
 
@@ -9,6 +10,18 @@ const claimRelationsInclude = {
   decidedBy: true,
   approverApprovedBy: true,
 } satisfies Prisma.ClaimInclude;
+
+export async function findClaimForUpdate(tx: Prisma.TransactionClient, claimId: string) {
+  await tx.$queryRaw`SELECT 1 FROM "Claim" WHERE "id" = ${claimId} FOR UPDATE`;
+  return tx.claim.findUnique({ where: { id: claimId } });
+}
+
+export const getClaimDetail = async (user: ScopeUser, claimId: string) => {
+  const claim = await loadClaimOrThrow(claimId);
+  if (!claim) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, "Claim not found.");
+  assertClaimAccess(user, claim);
+  return buildClaimDetail(claim);
+};
 
 export const buildClaimDetail = async (
   claim: Awaited<ReturnType<typeof loadClaimOrThrow>>,

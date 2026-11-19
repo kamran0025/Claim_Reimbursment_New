@@ -8,6 +8,7 @@ import { authRouter } from './routes/auth.ts';
 import { usersRouter } from './routes/users.ts';
 import { claimsRouter } from './routes/claims.ts';
 import { dashboardsRouter } from './routes/dashboards.ts';
+import { categoriesRouter } from './routes/categories.ts';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -26,6 +27,7 @@ app.use('/auth', authRouter);
 app.use('/users', usersRouter);
 app.use('/claims', claimsRouter);
 app.use('/dashboards', dashboardsRouter);
+app.use('/categories', categoriesRouter);
 
 
 app.listen(PORT, () => {
