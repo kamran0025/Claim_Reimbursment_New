@@ -19,7 +19,11 @@ const claimUrl = (claimId: string, ...rest: string[]) =>
  * endpoint — the auth cookie rides along on <img>/<a> loads.
  */
 function withReceiptUrl(receipt: Receipt): Receipt {
-  return receipt.url ? receipt : { ...receipt, url: `${API_BASE_URL}${claimUrl(receipt.claimId, 'receipts', receipt.id)}` };
+  const path = receipt.url || claimUrl(receipt.claimId, 'receipts', receipt.id);
+  // The server returns a path relative to the API; resolve it against the API
+  // origin, or the browser would request it from the frontend's own origin.
+  const url = /^(https?:|blob:|data:)/.test(path) ? path : `${API_BASE_URL}${path}`;
+  return { ...receipt, url };
 }
 
 function normalizeDetail(detail: ClaimDetail): ClaimDetail {

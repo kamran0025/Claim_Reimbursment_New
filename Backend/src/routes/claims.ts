@@ -91,7 +91,7 @@ claimsRouter.get(
   async (req, res) => {
     const file = await getReceiptForDownload(scopeUser(req), req.params.id, req.params.receiptId);
     res.setHeader('Content-Type', file.mimeType);
-    res.setHeader('Content-Disposition', `attachment; filename="${encodeURIComponent(file.fileName)}"`);
+    res.setHeader('Content-Disposition', `inline; filename="${encodeURIComponent(file.fileName)}"`);
     res.send(file.buffer);
   });
 
