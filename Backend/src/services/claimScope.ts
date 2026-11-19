@@ -40,3 +40,11 @@ export function assertOwner(user: { id: string }, claim: Pick<Claim, 'claimantId
     throw new ApiError(ErrorCode.CLAIM_NOT_OWNED, 'You can only modify your own claims.');
   }
 }
+
+export function assertClaimInScope(user: ScopeUser, claim: Pick<Claim, 'status' | 'claimantId' | 'assignedApproverId'>): void {
+  if (claimInScope(user, claim)) return;
+  if (user.role === Role.APPROVER) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_ASSIGNED, 'This claim is not assigned to you.');
+  }
+  throw new ApiError(ErrorCode.CLAIM_NOT_OWNED, 'You do not have access to this claim.');
+}

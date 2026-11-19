@@ -1,4 +1,5 @@
 import { ClaimStatus } from "../../generated/prisma/browser.ts";
+import type { Prisma } from "../../generated/prisma/client.ts";
 import { prisma } from "../lib/prisma.ts";
 import type { CreateCategoryInput, UpdateCategoryInput } from "../validation/categoryValidation.ts";
 import { ApiError, ErrorCode } from "./error.ts";
@@ -54,4 +55,16 @@ export async function updateCategory(categoryId: string, input: UpdateCategoryIn
       return updated;
     });
   return serializeExpenseCategory(category);
+}
+
+export async function requireItemCategory(tx: Prisma.TransactionClient, categoryId: string) {
+  const category = await tx.expenseCategory.findUnique({ where: { id: categoryId } });
+  if (!category) {
+    throw new ApiError(ErrorCode.VALIDATION_ERROR, 'Select a valid category.', { field: 'categoryId' });
+  }
+  return category;
+}
+
+export function isOverLimit(amount: Prisma.Decimal | number, limit: Prisma.Decimal | number | null): boolean {
+  return limit != null && Number(amount) > Number(limit);
 }
