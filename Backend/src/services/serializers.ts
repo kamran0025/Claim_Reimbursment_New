@@ -1,5 +1,5 @@
 import type { Claim, ClaimMessage, ExpenseCategory, Receipt, User } from "../../generated/prisma/browser.ts";
-import type { ClaimItem } from "../../generated/prisma/client.ts";
+import type { AuditLog, ClaimItem } from "../../generated/prisma/client.ts";
 import { requiresFinanceApproval } from "./claimStateMachine.ts";
 import 'dotenv/config';
 
@@ -110,5 +110,21 @@ export function serializeExpenseCategory(category: ExpenseCategory) {
     maxAmount: category.maxAmount == null ? null : Number(category.maxAmount),
     createdAt: category.createdAt.toISOString(),
     updatedAt: category.updatedAt.toISOString(),
+  };
+}
+
+type AuditWithRelations = AuditLog & { actor?: User | null };
+
+export function serializeAudit(log: AuditWithRelations) {
+  return {
+    id: log.id,
+    claimId: log.claimId,
+    actorId: log.actorId,
+    action: log.action,
+    oldStatus: log.oldStatus,
+    newStatus: log.newStatus,
+    metadata: log.metadata,
+    createdAt: log.createdAt.toISOString(),
+    actor: log.actorId ? pickUserWithRole(log.actor) : null,
   };
 }

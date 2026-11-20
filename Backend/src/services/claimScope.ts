@@ -1,4 +1,5 @@
 import type { Claim } from "../../generated/prisma/browser.ts";
+import type { Prisma } from "../../generated/prisma/client.ts";
 import { ClaimStatus, Role } from "../../generated/prisma/enums.ts";
 import { ApiError, ErrorCode } from "./error.ts";
 
@@ -6,6 +7,14 @@ export interface ScopeUser {
   id: string;
   role: Role;
 }
+
+export function getClaimScopeFilter(user: ScopeUser): Prisma.ClaimWhereInput {
+  if (user.role === Role.FINANCE) return { status: { not: ClaimStatus.DRAFT } };
+  if (user.role === Role.CLAIMANT) return { claimantId: user.id };
+  if (user.role === Role.APPROVER) return { assignedApproverId: user.id };
+  return { id: '__none__' };
+}
+
 
 export function claimInScope(
   user: ScopeUser,

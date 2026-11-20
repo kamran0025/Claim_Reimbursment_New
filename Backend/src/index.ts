@@ -9,6 +9,7 @@ import { usersRouter } from './routes/users.ts';
 import { claimsRouter } from './routes/claims.ts';
 import { dashboardsRouter } from './routes/dashboards.ts';
 import { categoriesRouter } from './routes/categories.ts';
+import { auditRouter } from './routes/audit.ts';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -28,7 +29,7 @@ app.use('/users', usersRouter);
 app.use('/claims', claimsRouter);
 app.use('/dashboards', dashboardsRouter);
 app.use('/categories', categoriesRouter);
-
+app.use('/audit', auditRouter)
 
 app.listen(PORT, () => {
   logger.info(`Server is running on port ${PORT}`);

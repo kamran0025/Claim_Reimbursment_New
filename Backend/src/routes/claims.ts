@@ -8,7 +8,10 @@ import {
 import {
   addItem,
   createClaim,
+  deleteItem,
+  submitClaim,
   updateClaim,
+  updateItem,
 } from "../services/claimMutation.ts";
 import { ok } from "../types/api.ts";
 import { getClaimDetail } from "../services/claimQuery.ts";
@@ -48,6 +51,13 @@ claimsRouter.patch(
   },
 );
 
+claimsRouter.post(
+  '/:id/submit',
+  async (req, res) => {
+    const result = await submitClaim(scopeUser(req), req.params.id);
+    res.json(ok(result));
+  });
+
 // ---------------------------------------------------------------------------
 // Line items
 // ---------------------------------------------------------------------------
@@ -59,6 +69,21 @@ claimsRouter.post(
     res.status(201).json(ok(result));
   },
 );
+
+claimsRouter.patch(
+  '/:id/items/:itemId',
+  validateBody(claimItemSchema),
+  async (req, res) => {
+    const result = await updateItem(scopeUser(req), req.params.id, req.params.itemId, req.body);
+    res.json(ok(result));
+  });
+
+claimsRouter.delete(
+  '/:id/items/:itemId',
+  async (req, res) => {
+    const result = await deleteItem(scopeUser(req), req.params.id, req.params.itemId);
+    res.json(ok(result));
+  });
 
 // ---------------------------------------------------------------------------
 // Receipts

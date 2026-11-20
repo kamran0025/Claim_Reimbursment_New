@@ -1,5 +1,9 @@
 import type { Prisma } from "../../generated/prisma/client.ts";
-import type { AuditAction, ClaimStatus } from "../../generated/prisma/enums.ts";
+import { Role, type AuditAction, type ClaimStatus } from "../../generated/prisma/enums.ts";
+import { prisma } from "../lib/prisma.ts";
+import type { Paginated } from "../types/api.ts";
+import { resolvePage, type PageParams } from "../utils/paginate.ts";
+import { serializeAudit } from "./serializers.ts";
 
 export interface RecordAuditInput {
   claimId: string;
@@ -21,4 +25,33 @@ export async function recordAudit(tx: Prisma.TransactionClient, input: RecordAud
       metadata: (input.metadata ?? {}) as Prisma.InputJsonValue,
     },
   });
+}
+
+const HIDDEN_FROM_CLAIMANT: AuditAction[] = ['CLAIM_REASSIGNED', 'APPROVAL_REMINDER_SENT'];
+
+export async function listAuditForClaim(claimId: string, viewerRole: Role) {
+  const logs = await prisma.auditLog.findMany({
+    where: { claimId, ...(viewerRole === Role.CLAIMANT ? { action: { notIn: HIDDEN_FROM_CLAIMANT } } : {}) },
+    include: { actor: true },
+    orderBy: { createdAt: 'asc' },
+  });
+  return logs.map(serializeAudit);
+}
+
+export interface AuditFilters {
+  claimId?: string | undefined;
+  action?: string | undefined;
+}
+
+export async function listAllAudit(filters: AuditFilters, page: PageParams): Promise<Paginated<ReturnType<typeof serializeAudit>>> {
+  const where: Prisma.AuditLogWhereInput = {};
+  if (filters.claimId) where.claimId = filters.claimId;
+  if (filters.action) where.action = filters.action as AuditAction;
+
+  const { page: p, pageSize, skip, take } = resolvePage(page);
+  const [total, logs] = await Promise.all([
+    prisma.auditLog.count({ where }),
+    prisma.auditLog.findMany({ where, include: { actor: true }, orderBy: { createdAt: 'desc' }, skip, take }),
+  ]);
+  return { items: logs.map(serializeAudit), total, page: p, pageSize };
 }

@@ -6,9 +6,12 @@ import { prisma } from "../lib/prisma.ts";
 import { recordAudit } from "./auditLogService.ts";
 import { buildClaimDetail, findClaimForUpdate, loadClaimForMutation } from "./claimQuery.ts";
 import type { Claim, Prisma } from "../../generated/prisma/client.ts";
-import { assertEditable } from "./claimStateMachine.ts";
+import { assertEditable, assertSubmittable } from "./claimStateMachine.ts";
 import { isOverLimit, requireItemCategory } from "./expenseCategory.ts";
 import { recalculateClaimTotal } from "./claimTotalService.ts";
+import { storage } from "./storage/index.ts";
+import { resolveApprover } from "./approverAssignment.ts";
+import { startReviewClock } from "./approvalReminder.ts";
 
 function validateItemInput(input: ClaimItemInput): void {
   const parsed = Date.parse(input.expenseDate);
@@ -109,4 +112,124 @@ export async function addItem(user: ScopeUser, claimId: string, input: ClaimItem
     });
   });
   return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+export async function updateItem(user: ScopeUser, claimId: string, itemId: string, input: ClaimItemInput) {
+  validateItemInput(input);
+  await prisma.$transaction(async (tx) => {
+    const claim = await requireClaimForOwner(tx, user, claimId);
+    assertEditable(claim);
+    const existing = await tx.claimItem.findFirst({ where: { id: itemId, claimId } });
+    if (!existing) throw new ApiError(ErrorCode.ITEM_NOT_FOUND, 'Line item not found.');
+    const category = await requireItemCategory(tx, input.categoryId);
+    await tx.claimItem.update({
+      where: { id: itemId },
+      data: {
+        expenseDate: new Date(input.expenseDate),
+        categoryId: input.categoryId,
+        categoryLimit: category.maxAmount,
+        description: input.description.trim(),
+        amount: input.amount,
+        merchant: input.merchant?.trim() || null,
+      },
+    });
+    await recalculateClaimTotal(tx, claimId);
+    await recordAudit(tx, {
+      claimId,
+      actorId: user.id,
+      action: 'ITEM_UPDATED',
+      oldStatus: claim.status,
+      newStatus: claim.status,
+      metadata: { itemId, overLimit: isOverLimit(input.amount, category.maxAmount) },
+    });
+  });
+  return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+export async function deleteItem(user: ScopeUser, claimId: string, itemId: string) {
+  const orphanedStoragePaths = await prisma.$transaction(async (tx) => {
+    const claim = await requireClaimForOwner(tx, user, claimId);
+    assertEditable(claim);
+    const existing = await tx.claimItem.findFirst({ where: { id: itemId, claimId } });
+    if (!existing) throw new ApiError(ErrorCode.ITEM_NOT_FOUND, 'Line item not found.');
+    // A claim in the approver's queue must keep something to review.
+    if (claim.status === ClaimStatus.PENDING_APPROVAL && (await tx.claimItem.count({ where: { claimId } })) === 1) {
+      throw new ApiError(ErrorCode.CLAIM_EMPTY_ITEMS, 'A submitted claim must keep at least one line item.');
+    }
+
+    // Any receipt attached to this item goes with it.
+    const attachedReceipts = await tx.receipt.findMany({ where: { claimId, claimItemId: itemId } });
+    if (attachedReceipts.length > 0) {
+      await tx.receipt.deleteMany({ where: { id: { in: attachedReceipts.map((r) => r.id) } } });
+    }
+    await tx.claimItem.delete({ where: { id: itemId } });
+    await recalculateClaimTotal(tx, claimId);
+    await recordAudit(tx, {
+      claimId,
+      actorId: user.id,
+      action: 'ITEM_DELETED',
+      oldStatus: claim.status,
+      newStatus: claim.status,
+      metadata: { itemId },
+    });
+    return attachedReceipts.map((r) => r.storagePath);
+  });
+
+  await Promise.all(orphanedStoragePaths.map((p) => storage.delete(p)));
+  return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+async function runSubmission(user: ScopeUser, claimId: string, isResubmit: boolean) {
+  await prisma.$transaction(async (tx) => {
+    const claim = await requireClaimForOwner(tx, user, claimId);
+    assertSubmittable(claim);
+
+    const items = await tx.claimItem.findMany({ where: { claimId } });
+    if (items.length === 0) {
+      throw new ApiError(ErrorCode.CLAIM_EMPTY_ITEMS, 'Add at least one line item before submitting.');
+    }
+    if (items.some((i) => !(Number(i.amount) > 0))) {
+      throw new ApiError(ErrorCode.VALIDATION_ERROR, 'All line items must have a positive amount.');
+    }
+
+    const total = await recalculateClaimTotal(tx, claimId);
+    const assignedApproverId = await resolveApprover(tx, claim, isResubmit);
+
+    const nextCycle = isResubmit ? claim.submissionCycle + 1 : claim.submissionCycle;
+    await tx.claim.update({
+      where: { id: claimId },
+      data: {
+        status: ClaimStatus.PENDING_APPROVAL,
+        assignedApproverId,
+        decidedById: null,
+        decidedAt: null,
+        approverApprovedById: null,
+        approverApprovedAt: null,
+        submissionCycle: nextCycle,
+        submittedAt: new Date(),
+        ...startReviewClock(),
+        rejectionReason: null,
+        rejectedById: null,
+        rejectedAt: null,
+      },
+    });
+
+    await recordAudit(tx, {
+      claimId,
+      actorId: user.id,
+      action: isResubmit ? 'CLAIM_RESUBMITTED' : 'CLAIM_SUBMITTED',
+      oldStatus: claim.status,
+      newStatus: ClaimStatus.PENDING_APPROVAL,
+      metadata: { total: Number(total), submissionCycle: nextCycle, assignedApproverId },
+    });
+  });
+  return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+export function submitClaim(user: ScopeUser, claimId: string) {
+  return runSubmission(user, claimId, false);
+}
+
+export function resubmitClaim(user: ScopeUser, claimId: string) {
+  return runSubmission(user, claimId, true);
 }

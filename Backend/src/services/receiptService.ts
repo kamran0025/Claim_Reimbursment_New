@@ -18,7 +18,7 @@ export interface UploadedFile {
 }
 
 const maxreceiptsSizeBytes = Number(process.env.MAX_RECEIPT_SIZE_BYTES)
-console.log({maxreceiptsSizeBytes})
+
 function validateReceiptFile(file: UploadedFile): void {
   if (!isAllowedReceiptMimeType(file.mimetype)) {
     throw new ApiError(ErrorCode.VALIDATION_ERROR, 'Only JPEG, PNG, WEBP images or PDF files are allowed.', { field: 'file' });
