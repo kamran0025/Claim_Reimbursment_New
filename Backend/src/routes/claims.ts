@@ -4,6 +4,7 @@ import { validateBody, validateQuery } from "../middleware/validate.ts";
 import {
   claimItemSchema,
   createClaimSchema,
+  listClaimsQuerySchema,
 } from "../validation/claimValidation.ts";
 import {
   addItem,
@@ -14,10 +15,11 @@ import {
   updateItem,
 } from "../services/claimMutation.ts";
 import { ok } from "../types/api.ts";
-import { getClaimDetail } from "../services/claimQuery.ts";
+import { getClaimDetail, listClaims } from "../services/claimQuery.ts";
 import { receiptUpload } from "../middleware/upload.ts";
 import { ApiError, ErrorCode } from "../services/error.ts";
 import { addReceipt, deleteReceipt, getReceiptForDownload } from "../services/receiptService.ts";
+import type { ClaimStatus } from "../../generated/prisma/enums.ts";
 
 export const claimsRouter = Router();
 
@@ -27,9 +29,41 @@ function scopeUser(req: Request) {
   return { id: req.user!.id, role: req.user!.role };
 }
 
-// claimsRouter.get('/', validateQuery, async (req, res) => {
-
-// })
+claimsRouter.get(
+  '/',
+  validateQuery(listClaimsQuerySchema),
+  async (req, res) => {
+    const q = req.query as unknown as {
+      status?: string | string[];
+      claimantId?: string;
+      assignedApproverId?: string;
+      decidedById?: string;
+      dateFrom?: string;
+      dateTo?: string;
+      amountMin?: number;
+      amountMax?: number;
+      search?: string;
+      page?: number;
+      pageSize?: number;
+    };
+    const status = q.status ? ((Array.isArray(q.status) ? q.status : [q.status]) as ClaimStatus[]) : undefined;
+    const result = await listClaims(
+      scopeUser(req),
+      {
+        status,
+        claimantId: q.claimantId,
+        assignedApproverId: q.assignedApproverId,
+        decidedById: q.decidedById,
+        dateFrom: q.dateFrom,
+        dateTo: q.dateTo,
+        amountMin: q.amountMin,
+        amountMax: q.amountMax,
+        search: q.search,
+      },
+      { page: q.page, pageSize: q.pageSize },
+    );
+    res.json(ok(result));
+  });
 
 // create a new claim and save title in claim table
 claimsRouter.post("/", validateBody(createClaimSchema), async (req, res) => {

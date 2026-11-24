@@ -15,7 +15,14 @@ export function validateBody<T>(schema: ZodSchema<T>) {
 
 export function validateQuery<T>(schema: ZodSchema<T>) {
   return <P>(req: Request<P>, _res: Response, next: NextFunction): void => {
-    req.query = schema.parse(req.query) as unknown as Request['query'];
+    // Express 5 exposes `req.query` as a getter-only property, so plain assignment throws in strict mode.
+    // Shadow it with an own data property holding the parsed (coerced) values instead.
+    Object.defineProperty(req, 'query', {
+      value: schema.parse(req.query),
+      writable: true,
+      enumerable: true,
+      configurable: true,
+    });
     next();
   };
 }

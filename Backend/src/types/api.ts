@@ -22,8 +22,8 @@ export interface Paginated<T> {
 }
 
 export interface PageParams {
-  page?: number;
-  pageSize?: number;
+  page?: number | undefined;
+  pageSize?: number | undefined;
 }
 
 export function ok<T>(data: T): ApiSuccess<T> {

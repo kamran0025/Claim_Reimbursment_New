@@ -1,6 +1,8 @@
-import type { Prisma } from "../../generated/prisma/client.ts";
+import type { ClaimStatus, Prisma } from "../../generated/prisma/client.ts";
 import { prisma } from "../lib/prisma.ts";
-import { assertClaimAccess, type ScopeUser } from "./claimScope.ts";
+import type { PageParams, Paginated } from "../types/api.ts";
+import { resolvePage } from "../utils/paginate.ts";
+import { assertClaimAccess, getClaimScopeFilter, type ScopeUser } from "./claimScope.ts";
 import { ApiError, ErrorCode } from "./error.ts";
 import { serializeClaim, serializeClaimItem, serializeReceipt, serializeMessage } from "./serializers.ts";
 
@@ -10,6 +12,18 @@ const claimRelationsInclude = {
   decidedBy: true,
   approverApprovedBy: true,
 } satisfies Prisma.ClaimInclude;
+
+export interface ClaimFilters {
+  status?: ClaimStatus | ClaimStatus[] | undefined;
+  claimantId?: string | undefined;
+  assignedApproverId?: string | undefined;
+  decidedById?: string | undefined;
+  dateFrom?: string | undefined;
+  dateTo?: string | undefined;
+  amountMin?: number | undefined;
+  amountMax?: number | undefined;
+  search?: string | undefined;
+}
 
 export async function findClaimForUpdate(tx: Prisma.TransactionClient, claimId: string) {
   await tx.$queryRaw`SELECT 1 FROM "Claim" WHERE "id" = ${claimId} FOR UPDATE`;
@@ -59,3 +73,39 @@ async function loadClaimOrThrow(claimId: string) {
 export const loadClaimForMutation = async (claimId: string) => {
   return loadClaimOrThrow(claimId);
 };
+
+function buildFilterWhere(filters: ClaimFilters): Prisma.ClaimWhereInput {
+  const where: Prisma.ClaimWhereInput = {};
+  if (filters.status) {
+    where.status = Array.isArray(filters.status) ? { in: filters.status } : filters.status;
+  }
+  if (filters.claimantId) where.claimantId = filters.claimantId;
+  if (filters.assignedApproverId) where.assignedApproverId = filters.assignedApproverId;
+  if (filters.decidedById) where.decidedById = filters.decidedById;
+  if (filters.dateFrom || filters.dateTo) {
+    where.createdAt = {};
+    if (filters.dateFrom) where.createdAt.gte = new Date(filters.dateFrom);
+    if (filters.dateTo) where.createdAt.lte = new Date(`${filters.dateTo}T23:59:59.999Z`);
+  }
+  if (filters.amountMin != null || filters.amountMax != null) {
+    where.total = {};
+    if (filters.amountMin != null) where.total.gte = filters.amountMin;
+    if (filters.amountMax != null) where.total.lte = filters.amountMax;
+  }
+  if (filters.search?.trim()) {
+    where.title = { contains: filters.search.trim(), mode: 'insensitive' };
+  }
+  return where;
+}
+
+export async function listClaims(user: ScopeUser, filters: ClaimFilters, page: PageParams): Promise<Paginated<ReturnType<typeof serializeClaim>>> {
+  const where: Prisma.ClaimWhereInput = { AND: [getClaimScopeFilter(user), buildFilterWhere(filters)] };
+  const { page: p, pageSize, skip, take } = resolvePage(page);
+
+  const [total, claims] = await Promise.all([
+    prisma.claim.count({ where }),
+    prisma.claim.findMany({ where, include: claimRelationsInclude, orderBy: { createdAt: 'desc' }, skip, take }),
+  ]);
+
+  return { items: claims.map(serializeClaim), total, page: p, pageSize };
+}
