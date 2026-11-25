@@ -6,7 +6,7 @@ import { prisma } from "../lib/prisma.ts";
 import { recordAudit } from "./auditLogService.ts";
 import { buildClaimDetail, findClaimForUpdate, loadClaimForMutation } from "./claimQuery.ts";
 import type { Claim, Prisma } from "../../generated/prisma/client.ts";
-import { assertEditable, assertSubmittable } from "./claimStateMachine.ts";
+import { assertCancellable, assertEditable, assertSubmittable } from "./claimStateMachine.ts";
 import { isOverLimit, requireItemCategory } from "./expenseCategory.ts";
 import { recalculateClaimTotal } from "./claimTotalService.ts";
 import { storage } from "./storage/index.ts";
@@ -232,4 +232,20 @@ export function submitClaim(user: ScopeUser, claimId: string) {
 
 export function resubmitClaim(user: ScopeUser, claimId: string) {
   return runSubmission(user, claimId, true);
+}
+
+export async function cancelClaim(user: ScopeUser, claimId: string) {
+  await prisma.$transaction(async (tx) => {
+    const claim = await requireClaimForOwner(tx, user, claimId);
+    assertCancellable(claim);
+    await tx.claim.update({ where: { id: claimId }, data: { status: ClaimStatus.CANCELLED } });
+    await recordAudit(tx, {
+      claimId,
+      actorId: user.id,
+      action: 'CLAIM_CANCELLED',
+      oldStatus: claim.status,
+      newStatus: ClaimStatus.CANCELLED,
+    });
+  });
+  return buildClaimDetail(await loadClaimForMutation(claimId));
 }

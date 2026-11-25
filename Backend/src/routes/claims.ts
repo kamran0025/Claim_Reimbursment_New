@@ -5,11 +5,14 @@ import {
   claimItemSchema,
   createClaimSchema,
   listClaimsQuerySchema,
+  reassignClaimsSchema,
 } from "../validation/claimValidation.ts";
 import {
   addItem,
+  cancelClaim,
   createClaim,
   deleteItem,
+  resubmitClaim,
   submitClaim,
   updateClaim,
   updateItem,
@@ -20,6 +23,8 @@ import { receiptUpload } from "../middleware/upload.ts";
 import { ApiError, ErrorCode } from "../services/error.ts";
 import { addReceipt, deleteReceipt, getReceiptForDownload } from "../services/receiptService.ts";
 import type { ClaimStatus } from "../../generated/prisma/enums.ts";
+import { authorizeDecisionMaker } from "../middleware/authorize.ts";
+import { reassignClaims } from "../services/claimReassign.ts";
 
 export const claimsRouter = Router();
 
@@ -71,11 +76,13 @@ claimsRouter.post("/", validateBody(createClaimSchema), async (req, res) => {
   res.status(201).json(ok(result));
 });
 
+// get claim by id
 claimsRouter.get("/:id", async (req, res) => {
   const result = await getClaimDetail(scopeUser(req), req.params.id);
   res.json(ok(result));
 });
 
+//update claim
 claimsRouter.patch(
   "/:id",
   validateBody(createClaimSchema),
@@ -85,6 +92,7 @@ claimsRouter.patch(
   },
 );
 
+// submit claim
 claimsRouter.post(
   '/:id/submit',
   async (req, res) => {
@@ -92,9 +100,17 @@ claimsRouter.post(
     res.json(ok(result));
   });
 
+// cancel claim
+claimsRouter.post('/:id/cancel', async (req, res) => {
+  const result = await cancelClaim(scopeUser(req), req.params.id);
+  res.json(ok(result));
+})
+
 // ---------------------------------------------------------------------------
 // Line items
 // ---------------------------------------------------------------------------
+
+// add line item
 claimsRouter.post(
   "/:id/items",
   validateBody(claimItemSchema),
@@ -104,6 +120,7 @@ claimsRouter.post(
   },
 );
 
+//update line item
 claimsRouter.patch(
   '/:id/items/:itemId',
   validateBody(claimItemSchema),
@@ -112,6 +129,7 @@ claimsRouter.patch(
     res.json(ok(result));
   });
 
+  //delete line item
 claimsRouter.delete(
   '/:id/items/:itemId',
   async (req, res) => {
@@ -154,9 +172,19 @@ claimsRouter.get(
     res.send(file.buffer);
   });
 
-  claimsRouter.delete(
+claimsRouter.delete(
   '/:id/receipts/:receiptId',
   async (req, res) => {
     const result = await deleteReceipt(scopeUser(req), req.params.id, req.params.receiptId);
+    res.json(ok(result));
+  });
+
+// Reassign 
+claimsRouter.post(
+  '/reassign',
+  authorizeDecisionMaker,
+  validateBody(reassignClaimsSchema),
+  async (req, res) => {
+    const result = await reassignClaims(scopeUser(req), req.body);
     res.json(ok(result));
   });

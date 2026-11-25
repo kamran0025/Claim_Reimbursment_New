@@ -33,6 +33,9 @@ export function AllClaimsPage() {
   const [selected, setSelected] = useState<Set<string>>(new Set());
   const navigate = useNavigate();
   const { user } = useAuth();
+  // Bulk reassign only while filtered to one approver: the backend rejects the whole
+  // request if any selected claim is already with the target, so a mixed selection can fail.
+  const bulkFromApproverId = filterValues.assignedApproverId || null;
 
   const filters = toClaimFilters(filterValues);
   const { data, isLoading, isError, error, refetch } = useClaims(filters, { page, pageSize: 10 });
@@ -76,10 +79,19 @@ export function AllClaimsPage() {
         {data && data.items.length === 0 && <EmptyState title="No claims found" description="Try adjusting your filters." />}
         {data && data.items.length > 0 && (
           <>
-            {selected.size > 0 && (
+            {!bulkFromApproverId && (
+              <p className="border-b border-slate-100 px-4 py-2 text-xs text-slate-500">
+                Filter by an assigned approver to change the approver of several claims at once.
+              </p>
+            )}
+            {bulkFromApproverId && selected.size > 0 && (
               <SelectionBar count={selected.size} onClear={() => setSelected(new Set())}>
-                {/* The selection may span approvers, so no one is excluded from the target list. */}
-                <BulkReassignAction label="Change Approver" claimIds={[...selected]} fromApproverId={null} onDone={() => setSelected(new Set())} />
+                <BulkReassignAction
+                  label="Change Approver"
+                  claimIds={[...selected]}
+                  fromApproverId={bulkFromApproverId}
+                  onDone={() => setSelected(new Set())}
+                />
               </SelectionBar>
             )}
             <Table
@@ -87,9 +99,16 @@ export function AllClaimsPage() {
               rows={data.items}
               rowKey={(c) => c.id}
               onRowClick={(c) => navigate(`/finance/claims/${c.id}`)}
-              selection={user ? { selectedKeys: selected, onChange: setSelected, isRowSelectable: (c) => canReassignClaim(c, user) } : undefined}
+              selection={
+                user && bulkFromApproverId
+                  ? { selectedKeys: selected, onChange: setSelected, isRowSelectable: (c) => canReassignClaim(c, user) }
+                  : undefined
+              }
             />
-            <Pagination page={data.page} pageSize={data.pageSize} total={data.total} onPageChange={setPage} />
+            <Pagination page={data.page} pageSize={data.pageSize} total={data.total} onPageChange={(p) => {
+                setPage(p);
+                setSelected(new Set());
+              }} />
           </>
         )}
       </Card>

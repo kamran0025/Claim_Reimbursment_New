@@ -225,14 +225,8 @@ export interface ReassignClaimInput {
   reason?: string;
 }
 
-export function reassignClaim(claimId: string, input: ReassignClaimInput): Promise<ClaimDetail> {
-  return detailRequest({ method: 'POST', url: claimUrl(claimId, 'reassign'), data: input });
-}
-
-/** Either `claimIds`, or every open claim of `fromApproverId` (defaults to the calling approver). */
 export interface BulkReassignClaimsInput extends ReassignClaimInput {
-  claimIds?: string[];
-  fromApproverId?: string;
+  claimIds: string[];
 }
 
 export interface BulkReassignResult {
@@ -241,8 +235,7 @@ export interface BulkReassignResult {
   toApproverId: string;
 }
 
-export function reassignClaimsBulk(input: BulkReassignClaimsInput): Promise<BulkReassignResult> {
-  const { claimIds, fromApproverId, ...rest } = input;
-  const data = claimIds?.length ? { ...rest, claimIds } : { ...rest, ...(fromApproverId && { fromApproverId }) };
-  return request<BulkReassignResult>({ method: 'POST', url: '/claims/reassign', data });
+/** The one reassign endpoint, for one claim or many (all-or-nothing). */
+export function reassignClaims(input: BulkReassignClaimsInput): Promise<BulkReassignResult> {
+  return request<BulkReassignResult>({ method: 'POST', url: '/claims/reassign', data: input });
 }

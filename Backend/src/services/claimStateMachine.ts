@@ -1,5 +1,6 @@
 import {
   ClaimStatus,
+  Role,
   type Claim,
   type Prisma,
 } from "../../generated/prisma/client.ts";
@@ -52,4 +53,47 @@ export function isInReview(status: ClaimStatus): boolean {
     status === ClaimStatus.PENDING_FINANCE_APPROVAL ||
     status === ClaimStatus.INFO_REQUESTED
   );
+}
+
+/** "Before a decision is made" per plan-backend.md §5 — nobody has decided the current cycle yet. */
+export function isCancellable(claim: Pick<Claim, 'status' | 'decidedById'>): boolean {
+  if (claim.status === ClaimStatus.DRAFT) return true;
+  if (claim.status === ClaimStatus.PENDING_APPROVAL) return claim.decidedById == null;
+  return false;
+}
+
+export function assertCancellable(claim: Pick<Claim, 'status' | 'decidedById'>): void {
+  if (!isCancellable(claim)) {
+    throw new ApiError(
+      ErrorCode.CLAIM_NOT_CANCELLABLE,
+      `Claim cannot be cancelled once a decision is underway (status: ${claim.status}).`,
+    );
+  }
+}
+
+/**
+ * The claim is still with its approver — submitted, undecided, and not yet
+ * signed off to Finance — so its approver may be changed (delegation).
+ */
+export function isReassignable(claim: Pick<Claim, 'status' | 'approverApprovedById'>): boolean {
+  return (
+    (claim.status === ClaimStatus.PENDING_APPROVAL || claim.status === ClaimStatus.INFO_REQUESTED) &&
+    claim.approverApprovedById == null
+  );
+}
+
+/** Who may change a claim's approver: its current assigned approver, or any Finance user. */
+export function assertReassignable(
+  claim: Pick<Claim, 'status' | 'assignedApproverId' | 'approverApprovedById'>,
+  user: { id: string; role: Role },
+): void {
+  if (user.role !== Role.FINANCE && claim.assignedApproverId !== user.id) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_ASSIGNED, 'This claim is not assigned to you.');
+  }
+  if (!isReassignable(claim)) {
+    throw new ApiError(
+      ErrorCode.CLAIM_NOT_REASSIGNABLE,
+      `The approver can only be changed while the claim is awaiting the approver's decision (status: ${claim.status}).`,
+    );
+  }
 }

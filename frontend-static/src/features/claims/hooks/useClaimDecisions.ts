@@ -20,11 +20,11 @@ export function useRespondToInfoRequest(claimId: string) {
 }
 
 export function useReassignClaim(claimId: string) {
-  return useAction((input: ReassignClaimInput) => claimsApi.reassignClaim(claimId, input), invalidateClaims);
+  return useAction((input: ReassignClaimInput) => claimsApi.reassignClaims({ ...input, claimIds: [claimId] }), invalidateClaims);
 }
 
 export function useBulkReassignClaims() {
-  return useAction((input: BulkReassignClaimsInput) => claimsApi.reassignClaimsBulk(input), invalidateClaims);
+  return useAction((input: BulkReassignClaimsInput) => claimsApi.reassignClaims(input), invalidateClaims);
 }
 
 export function useApproverDashboard() {

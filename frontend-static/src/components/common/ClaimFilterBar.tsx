@@ -75,6 +75,22 @@ export function ClaimFilterBar({
 }: ClaimFilterBarProps) {
   const [isFilterOpen, setFilterOpen] = useState(false);
   const set = (patch: Partial<ClaimFilterValues>) => onChange({ ...values, ...patch });
+  // The "Filter By" modal edits a draft; nothing reaches the page until Apply.
+  const [draft, setDraft] = useState<ClaimFilterValues>(values);
+  const setDraftField = (patch: Partial<ClaimFilterValues>) => setDraft((d) => ({ ...d, ...patch }));
+  const openFilters = () => {
+    setDraft(values);
+    setFilterOpen(true);
+  };
+  const applyFilters = () => {
+    // Status and search live outside the modal, so always take their current values.
+    onChange({ ...draft, status: values.status, search: values.search });
+    setFilterOpen(false);
+  };
+  const clearFilters = () => {
+    onChange({ status: values.status, search: values.search });
+    setFilterOpen(false);
+  };
 
   const showAdvanced = showDateRange || showAmountRange || Boolean(claimantOptions) || Boolean(approverOptions);
   const hasAdvancedFilters = Boolean(
@@ -114,7 +130,7 @@ export function ClaimFilterBar({
           </div>
         )}
         {showAdvanced && (
-          <Button type="button" variant="outline" className="relative shrink-0 rounded-full" onClick={() => setFilterOpen(true)}>
+          <Button type="button" variant="outline" className="relative shrink-0 rounded-full" onClick={openFilters}>
             {filterIcon}
             Filter By
             {hasAdvancedFilters && (
@@ -136,11 +152,11 @@ export function ClaimFilterBar({
                 type="button"
                 variant="ghost"
                 size="sm"
-                onClick={() => onChange({ status: values.status, search: values.search })}
+                onClick={clearFilters}
               >
                 Clear filters
               </Button>
-              <Button type="button" size="sm" onClick={() => setFilterOpen(false)}>
+              <Button type="button" size="sm" onClick={applyFilters}>
                 Apply
               </Button>
             </>
@@ -151,8 +167,8 @@ export function ClaimFilterBar({
               <Select
                 label="Claimant"
                 placeholder="All claimants"
-                value={values.claimantId ?? ''}
-                onChange={(e) => set({ claimantId: e.target.value })}
+                value={draft.claimantId ?? ''}
+                onChange={(e) => setDraftField({ claimantId: e.target.value })}
               >
                 {claimantOptions.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -165,8 +181,8 @@ export function ClaimFilterBar({
               <Select
                 label="Assigned Approver"
                 placeholder="All approvers"
-                value={values.assignedApproverId ?? ''}
-                onChange={(e) => set({ assignedApproverId: e.target.value })}
+                value={draft.assignedApproverId ?? ''}
+                onChange={(e) => setDraftField({ assignedApproverId: e.target.value })}
               >
                 {approverOptions.map((a) => (
                   <option key={a.id} value={a.id}>
@@ -177,8 +193,8 @@ export function ClaimFilterBar({
             )}
             {showDateRange && (
               <div className="grid grid-cols-2 gap-3">
-                <Input type="date" label="From date" value={values.dateFrom ?? ''} onChange={(e) => set({ dateFrom: e.target.value })} />
-                <Input type="date" label="To date" value={values.dateTo ?? ''} onChange={(e) => set({ dateTo: e.target.value })} />
+                <Input type="date" label="From date" value={draft.dateFrom ?? ''} onChange={(e) => setDraftField({ dateFrom: e.target.value })} />
+                <Input type="date" label="To date" value={draft.dateTo ?? ''} onChange={(e) => setDraftField({ dateTo: e.target.value })} />
               </div>
             )}
             {showAmountRange && (
@@ -187,15 +203,15 @@ export function ClaimFilterBar({
                   type="number"
                   label="Min amount"
                   placeholder="Min amount"
-                  value={values.amountMin ?? ''}
-                  onChange={(e) => set({ amountMin: e.target.value })}
+                  value={draft.amountMin ?? ''}
+                  onChange={(e) => setDraftField({ amountMin: e.target.value })}
                 />
                 <Input
                   type="number"
                   label="Max amount"
                   placeholder="Max amount"
-                  value={values.amountMax ?? ''}
-                  onChange={(e) => set({ amountMax: e.target.value })}
+                  value={draft.amountMax ?? ''}
+                  onChange={(e) => setDraftField({ amountMax: e.target.value })}
                 />
               </div>
             )}
