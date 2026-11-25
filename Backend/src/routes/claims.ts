@@ -6,12 +6,18 @@ import {
   createClaimSchema,
   listClaimsQuerySchema,
   reassignClaimsSchema,
+  rejectClaimSchema,
+  claimMessageSchema,
 } from "../validation/claimValidation.ts";
 import {
   addItem,
+  approveClaim,
   cancelClaim,
   createClaim,
   deleteItem,
+  listMessagesForClaim,
+  rejectClaim,
+  postClaimMessage,
   resubmitClaim,
   submitClaim,
   updateClaim,
@@ -22,7 +28,7 @@ import { getClaimDetail, listClaims } from "../services/claimQuery.ts";
 import { receiptUpload } from "../middleware/upload.ts";
 import { ApiError, ErrorCode } from "../services/error.ts";
 import { addReceipt, deleteReceipt, getReceiptForDownload } from "../services/receiptService.ts";
-import type { ClaimStatus } from "../../generated/prisma/enums.ts";
+import type { ClaimStatus, Role } from "../../generated/prisma/enums.ts";
 import { authorizeDecisionMaker } from "../middleware/authorize.ts";
 import { reassignClaims } from "../services/claimReassign.ts";
 
@@ -176,6 +182,41 @@ claimsRouter.delete(
   '/:id/receipts/:receiptId',
   async (req, res) => {
     const result = await deleteReceipt(scopeUser(req), req.params.id, req.params.receiptId);
+    res.json(ok(result));
+  });
+// ---------------------------------------------------------------------------
+// Decisions
+// ---------------------------------------------------------------------------
+claimsRouter.post(
+  '/:id/approve',
+  authorizeDecisionMaker, // Approver, Finance
+  async (req, res) => {
+    const result = await approveClaim({ id: req.user!.id, role: req.user!.role as Role }, req.params.id as string);
+    res.json(ok(result));
+  });
+
+claimsRouter.post(
+  '/:id/reject',
+  authorizeDecisionMaker, // Approver Finance
+  validateBody(rejectClaimSchema),
+  async (req, res) => {
+    const result = await rejectClaim({ id: req.user!.id, role: req.user!.role as Role }, req.params.id as string, req.body.reason);
+    res.json(ok(result));
+  });
+
+// Chat: info request (approver/Finance) or response (claimant), decided by the sender.
+claimsRouter.post(
+  '/:id/messages',
+  validateBody(claimMessageSchema),
+  async (req, res) => {
+    const result = await postClaimMessage(scopeUser(req), req.params.id, req.body);
+    res.status(201).json(ok(result));
+  });
+
+claimsRouter.get(
+  '/:id/messages',
+  async (req, res) => {
+    const result = await listMessagesForClaim(scopeUser(req), req.params.id);
     res.json(ok(result));
   });
 

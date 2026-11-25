@@ -19,16 +19,12 @@ export const rejectClaimSchema = z.object({
 });
 export type RejectClaimInput = z.infer<typeof rejectClaimSchema>;
 
-export const requestInfoSchema = z.object({
-  message: z.string().trim().min(1, 'A message is required to request more information.'),
-});
-export type RequestInfoInput = z.infer<typeof requestInfoSchema>;
-
-export const respondInfoSchema = z.object({
-  message: z.string().trim().min(1, 'A response message is required.'),
+/** A chat message on a claim: an info request from a reviewer, or the claimant's reply. */
+export const claimMessageSchema = z.object({
+  message: z.string().trim().min(1, 'A message is required.'),
   attachedReceiptId: z.string().trim().min(1).optional().nullable(),
 });
-export type RespondInfoInput = z.infer<typeof respondInfoSchema>;
+export type ClaimMessageInput = z.infer<typeof claimMessageSchema>;
 
 export const listClaimsQuerySchema = z.object({
   status: z.union([z.string(), z.array(z.string())]).optional(),

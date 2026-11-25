@@ -180,37 +180,33 @@ export function rejectClaim(claimId: string, reason: string): Promise<ClaimDetai
   return detailRequest({ method: 'POST', url: claimUrl(claimId, 'reject'), data: { reason: reason?.trim() } });
 }
 
-export function requestInfo(claimId: string, message: string): Promise<ClaimDetail> {
-  return detailRequest({ method: 'POST', url: claimUrl(claimId, 'request-info'), data: { message: message?.trim() } });
+/** Uploads a chat attachment (a receipt not tied to a line item) and returns its id. */
+async function uploadChatAttachment(claimId: string, file: File): Promise<string | undefined> {
+  const before = await getClaim(claimId);
+  const uploaded = await uploadReceipt(claimId, { file, claimItemId: null });
+  if ('items' in uploaded) {
+    // Server returned the claim detail: the new receipt is the one that wasn't there before.
+    const known = new Set(before.receipts.map((r) => r.id));
+    return uploaded.receipts.find((r) => !known.has(r.id))?.id;
+  }
+  return uploaded.id;
 }
 
-export interface RespondToInfoRequestInput {
+export interface SendClaimMessageInput {
   message: string;
   receiptFile?: File | null;
 }
 
 /**
- * Two calls, per API.md's integration note: upload the receipt first to get
- * its id, then post the response with it as `attachedReceiptId`.
+ * `POST /claims/:id/messages`. The server decides what the message means from
+ * the sender: an info request from the approver/Finance, or the claimant's
+ * response. Any attachment is uploaded first and sent as `attachedReceiptId`.
  */
-export async function respondToInfoRequest(claimId: string, input: RespondToInfoRequestInput): Promise<ClaimDetail> {
+export async function sendClaimMessage(claimId: string, input: SendClaimMessageInput): Promise<ClaimDetail> {
   const message = input.message?.trim();
-  if (!message) throw new ApiError(ErrorCode.INFO_RESPONSE_MESSAGE_REQUIRED, 'A response message is required.');
-
-  let attachedReceiptId: string | undefined;
-  if (input.receiptFile) {
-    const before = await getClaim(claimId);
-    const uploaded = await uploadReceipt(claimId, { file: input.receiptFile, claimItemId: null });
-    if ('items' in uploaded) {
-      // Server returned the claim detail: the new receipt is the one that wasn't there before.
-      const known = new Set(before.receipts.map((r) => r.id));
-      attachedReceiptId = uploaded.receipts.find((r) => !known.has(r.id))?.id;
-    } else {
-      attachedReceiptId = uploaded.id;
-    }
-  }
-
-  return detailRequest({ method: 'POST', url: claimUrl(claimId, 'respond-info'), data: { message, attachedReceiptId } });
+  if (!message) throw new ApiError(ErrorCode.VALIDATION_ERROR, 'A message is required.');
+  const attachedReceiptId = input.receiptFile ? await uploadChatAttachment(claimId, input.receiptFile) : undefined;
+  return detailRequest({ method: 'POST', url: claimUrl(claimId, 'messages'), data: { message, attachedReceiptId } });
 }
 
 export function listMessages(claimId: string): Promise<ClaimMessage[]> {

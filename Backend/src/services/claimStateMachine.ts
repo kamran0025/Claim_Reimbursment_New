@@ -113,3 +113,10 @@ export function assertDecidable(
     throw new ApiError(ErrorCode.CLAIM_NOT_ASSIGNED, 'This claim is not assigned to you.');
   }
 }
+
+/** Whether the claimant may still message on the claim. Ownership is checked by the caller. */
+export function assertRespondable(claim: Pick<Claim, 'status'>): void {
+  if (!isInReview(claim.status)) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_INFO_REQUESTED, `Claim is not awaiting a response (status: ${claim.status}).`);
+  }
+}

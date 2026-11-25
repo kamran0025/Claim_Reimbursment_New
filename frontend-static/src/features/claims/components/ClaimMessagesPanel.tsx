@@ -11,23 +11,39 @@ import { ErrorState } from '@/components/common/ErrorState';
 import { MessageThread } from './MessageThread';
 import { ReceiptPreview } from './ReceiptPreview';
 import { ReceiptUploadButton } from './ReceiptUploadButton';
-import { useRequestInfo, useRespondToInfoRequest } from '@/features/claims/hooks/useClaimDecisions';
+import { useSendClaimMessage } from '@/features/claims/hooks/useClaimDecisions';
 import { infoRequestSchema, respondInfoSchema } from '@/features/claims/schemas';
 import type { InfoRequestFormValues, RespondInfoFormValues } from '@/features/claims/schemas';
 import { useAuth } from '@/app/auth';
 import { useToast } from '@/app/toast';
 
-/** Reply box for the claimant, shown only while the claim is INFO_REQUESTED. */
-function RespondComposer({ claim }: { claim: ClaimDetail }) {
-  const toast = useToast();
-  const respond = useRespondToInfoRequest(claim.id);
-  const [file, setFile] = useState<File | null>(null);
+/** Optional single-file attachment for a chat message: upload button, or a preview with remove. */
+function AttachmentPicker({ claimId, file, onChange, label }: { claimId: string; file: File | null; onChange: (file: File | null) => void; label: string }) {
   const filePreviewUrl = useMemo(() => (file ? URL.createObjectURL(file) : null), [file]);
   useEffect(() => {
     return () => {
       if (filePreviewUrl) URL.revokeObjectURL(filePreviewUrl);
     };
   }, [filePreviewUrl]);
+
+  if (file && filePreviewUrl) {
+    return (
+      <div className="max-w-xs">
+        <ReceiptPreview
+          receipt={{ id: 'pending', claimId, claimItemId: null, fileName: file.name, mimeType: file.type, fileSize: file.size, uploadedById: '', createdAt: '', url: filePreviewUrl }}
+          onRemove={() => onChange(null)}
+        />
+      </div>
+    );
+  }
+  return <ReceiptUploadButton label={label} onFile={onChange} />;
+}
+
+/** Reply box for the claimant, shown while the claim is in review. */
+function RespondComposer({ claim }: { claim: ClaimDetail }) {
+  const toast = useToast();
+  const respond = useSendClaimMessage(claim.id);
+  const [file, setFile] = useState<File | null>(null);
   const {
     register,
     handleSubmit,
@@ -38,7 +54,7 @@ function RespondComposer({ claim }: { claim: ClaimDetail }) {
   const onSubmit = async (values: RespondInfoFormValues) => {
     try {
       await respond.run({ message: values.message, receiptFile: file });
-      toast.success('Response sent', 'Your claim has been sent back for a decision.');
+      toast.success('Response sent', 'The reviewer has been notified.');
       reset();
       setFile(null);
     } catch (err) {
@@ -49,16 +65,7 @@ function RespondComposer({ claim }: { claim: ClaimDetail }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex shrink-0 flex-col gap-2 border-t border-slate-100 p-3 sm:p-4" noValidate>
       <Textarea rows={2} placeholder="Provide the requested information…" error={errors.message?.message} {...register('message')} />
-      {file && filePreviewUrl ? (
-        <div className="max-w-xs">
-          <ReceiptPreview
-            receipt={{ id: 'pending', claimId: claim.id, claimItemId: null, fileName: file.name, mimeType: file.type, fileSize: file.size, uploadedById: '', createdAt: '', url: filePreviewUrl }}
-            onRemove={() => setFile(null)}
-          />
-        </div>
-      ) : (
-        <ReceiptUploadButton label="Attach an additional receipt (optional)" onFile={setFile} />
-      )}
+      <AttachmentPicker claimId={claim.id} file={file} onChange={setFile} label="Attach an additional receipt (optional)" />
       {respond.isError ? <ErrorState error={respond.error} /> : null}
       <div className="flex justify-end">
         <Button type="submit" size="sm" isLoading={respond.isPending}>
@@ -72,7 +79,8 @@ function RespondComposer({ claim }: { claim: ClaimDetail }) {
 /** Reply box for the decision-maker (assigned approver or Finance), shown only while a decision is pending. */
 function RequestInfoComposer({ claim }: { claim: ClaimDetail }) {
   const toast = useToast();
-  const requestInfo = useRequestInfo(claim.id);
+  const requestInfo = useSendClaimMessage(claim.id);
+  const [file, setFile] = useState<File | null>(null);
   const {
     register,
     handleSubmit,
@@ -82,9 +90,10 @@ function RequestInfoComposer({ claim }: { claim: ClaimDetail }) {
 
   const onSubmit = async (values: InfoRequestFormValues) => {
     try {
-      await requestInfo.run(values.message);
+      await requestInfo.run({ message: values.message, receiptFile: file });
       toast.success('Information requested', 'The claimant has been notified.');
       reset();
+      setFile(null);
     } catch (err) {
       toast.error('Could not send request', err instanceof Error ? err.message : undefined);
     }
@@ -93,6 +102,7 @@ function RequestInfoComposer({ claim }: { claim: ClaimDetail }) {
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex shrink-0 flex-col gap-2 border-t border-slate-100 p-3 sm:p-4" noValidate>
       <Textarea rows={2} placeholder="Ask the claimant for additional information or documents…" error={errors.message?.message} {...register('message')} />
+      <AttachmentPicker claimId={claim.id} file={file} onChange={setFile} label="Attach a file (optional)" />
       {requestInfo.isError ? <ErrorState error={requestInfo.error} /> : null}
       <div className="flex justify-end">
         <Button type="submit" size="sm" isLoading={requestInfo.isPending}>

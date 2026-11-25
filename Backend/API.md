@@ -93,15 +93,25 @@ claimant edits while `PENDING_APPROVAL` is re-checked like any save). `ITEM_ADDE
 |---|---|---|
 | `POST /claims/:id/approve` | assigned approver or Finance (Finance only at the Finance stage) | — |
 | `POST /claims/:id/reject` | assigned approver or Finance (Finance only at the Finance stage) | `{ reason }` (non-empty) |
-| `POST /claims/:id/request-info` | assigned approver or Finance (Finance only at the Finance stage) | `{ message }` (non-empty) |
-| `POST /claims/:id/respond-info` | claimant, own claim | `{ message, attachedReceiptId? }` |
+| `POST /claims/:id/messages` | claimant (own claim), or assigned approver / Finance (Finance only at the Finance stage) | `{ message, attachedReceiptId? }` (non-empty message). Returns `201` + `ClaimDetail`. |
 | `GET /claims/:id/messages` | scoped | Returns `ClaimMessage[]`. |
 
 All decision endpoints require the claim to be `PENDING_APPROVAL`,
-`PENDING_FINANCE_APPROVAL` or `INFO_REQUESTED` (`isInReview`). `respond-info`
-moves `INFO_REQUESTED` back to whichever level asked (`PENDING_APPROVAL`, or
-`PENDING_FINANCE_APPROVAL` at the Finance stage); if called while already
-pending (a proactive message), the status doesn't change.
+`PENDING_FINANCE_APPROVAL` or `INFO_REQUESTED` (`isInReview`).
+
+`POST /claims/:id/messages` decides what the message is from the sender:
+- **approver / Finance** → an `INFO_REQUEST` message; the claim moves to
+  `INFO_REQUESTED` (audit `CLAIM_INFO_REQUESTED`).
+- **claimant** → a `RESPONSE` message; the status does **not** change (audit
+  `CLAIM_INFO_RESPONDED`). A claim stays `INFO_REQUESTED` until a reviewer
+  approves or rejects it. A reply while `INFO_REQUESTED` restarts the
+  reviewer's reminder clock.
+
+Anyone else gets `403`. `attachedReceiptId` must be a receipt on the same
+claim. Approvers/Finance who can decide the claim may upload one via
+`POST /claims/:id/receipts` (no `claimItemId`) to attach it; those files show
+up in `receipts` with `uploadedById` set to the reviewer. A receipt can only
+be deleted by whoever uploaded it.
 
 **Approval hierarchy.** A claim whose total is above
 `FINANCE_APPROVAL_THRESHOLD` (default `25000`, strictly greater than) needs
@@ -138,7 +148,7 @@ the `APPROVER_CHANGED` message is all they get.
 > receiptFile})` does a file upload *and* posts the response message in one
 > call. The real backend keeps these as two separate REST calls per the
 > original plan (`POST /claims/:id/receipts` to get a `Receipt.id`, then
-> `POST /claims/:id/respond-info` with that id as `attachedReceiptId`). The
+> `POST /claims/:id/messages` with that id as `attachedReceiptId`). The
 > real `services/api/claimsService.ts` implementation of
 > `respondToInfoRequest` needs to orchestrate both calls in sequence; the
 > exported function signature and resulting `ClaimDetail` shape don't

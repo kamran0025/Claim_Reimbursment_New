@@ -34,7 +34,8 @@ const MESSAGES_BUTTON_LABEL = {
 export function ClaimDetailView({ claim, showClaimant, actions }: { claim: ClaimDetail; showClaimant?: boolean; actions?: ReactNode }) {
   const { user } = useAuth();
   const { data: auditLogs, isLoading: auditLoading, isError: auditError, error, refetch } = useClaimAudit(claim.id);
-  const additionalReceipts = claim.receipts.filter((r) => !r.claimItemId);
+  // Claimant-supplied receipts only; files a reviewer attached in chat are shown in the message thread.
+  const additionalReceipts = claim.receipts.filter((r) => !r.claimItemId && r.uploadedById === claim.claimantId);
   const [showMessages, setShowMessages] = useState(() => claim.messages.length > 0);
   // How many messages had been seen as of the last open/close toggle, so the badge counts only
   // new ones — marked seen on every toggle, and suppressed outright while the panel is open

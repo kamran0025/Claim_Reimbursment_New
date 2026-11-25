@@ -3,8 +3,8 @@ import { ApiError, ErrorCode } from './error.ts';
 import { isAllowedReceiptMimeType } from './receiptRules.ts';
 import { prisma } from '../lib/prisma.ts';
 import { assertClaimInScope, assertOwner, type ScopeUser } from './claimScope.ts';
-import { ClaimStatus, type Claim } from '../../generated/prisma/client.ts';
-import { assertEditable } from './claimStateMachine.ts';
+import { ClaimStatus, Role, type Claim } from '../../generated/prisma/client.ts';
+import { assertDecidable, assertEditable } from './claimStateMachine.ts';
 import { storage } from './storage/index.ts';
 import { recordAudit } from './auditLogService.ts';
 import { buildClaimDetail, findClaimForUpdate, loadClaimForMutation } from './claimQuery.ts';
@@ -40,6 +40,31 @@ function assertReceiptChangeAllowed(claim: Pick<Claim, 'status'>, claimItemId: s
   }
 }
 
+/**
+ * Who may upload a receipt to a claim:
+ * - the claimant, subject to the usual edit rules;
+ * - the approver/Finance currently able to decide the claim, but only as a
+ *   standalone attachment (no line item) to send in the info-request chat.
+ */
+function assertCanUploadReceipt(
+  user: ScopeUser,
+  claim: Pick<Claim, 'status' | 'claimantId' | 'assignedApproverId' | 'approverApprovedById'>,
+  claimItemId: string | null,
+) {
+  if (claim.claimantId === user.id) {
+    assertReceiptChangeAllowed(claim, claimItemId);
+    return;
+  }
+  if (user.role === Role.APPROVER || user.role === Role.FINANCE) {
+    assertDecidable(claim, user);
+    if (claimItemId) {
+      throw new ApiError(ErrorCode.VALIDATION_ERROR, 'Reviewers can only upload attachments, not line-item receipts.', { field: 'claimItemId' });
+    }
+    return;
+  }
+  assertOwner(user, claim);
+}
+
 async function recheckUnderLock(tx: Parameters<typeof findClaimForUpdate>[0], claimId: string, claimItemId: string | null) {
   const locked = await findClaimForUpdate(tx, claimId);
   if (!locked) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, 'Claim not found.');
@@ -52,9 +77,8 @@ export async function addReceipt(user: ScopeUser, claimId: string, file: Uploade
 
   const claim = await prisma.claim.findUnique({ where: { id: claimId } });
   if (!claim) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, 'Claim not found.');
-  assertOwner(user, claim);
   // Checked before storing the file (cheap rejection), and again under the lock below.
-  assertReceiptChangeAllowed(claim, claimItemId);
+  assertCanUploadReceipt(user, claim, claimItemId);
 
   if (claimItemId) {
     const item = await prisma.claimItem.findFirst({ where: { id: claimItemId, claimId } });
@@ -66,7 +90,9 @@ export async function addReceipt(user: ScopeUser, claimId: string, file: Uploade
   const stored = await storage.save(file.buffer, file.originalname);
   try {
     await prisma.$transaction(async (tx) => {
-      const locked = await recheckUnderLock(tx, claimId, claimItemId);
+      const locked = await findClaimForUpdate(tx, claimId);
+      if (!locked) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, 'Claim not found.');
+      assertCanUploadReceipt(user, locked, claimItemId);
       const receipt = await tx.receipt.create({
         data: {
           claimId,
@@ -122,6 +148,9 @@ export async function deleteReceipt(user: ScopeUser, claimId: string, receiptId:
 
   const receipt = await prisma.receipt.findFirst({ where: { id: receiptId, claimId } });
   if (!receipt) throw new ApiError(ErrorCode.RECEIPT_NOT_FOUND, 'Receipt not found.');
+  if (receipt.uploadedById !== user.id) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_OWNED, 'You can only delete receipts you uploaded.');
+  }
 
   assertReceiptChangeAllowed(claim, receipt.claimItemId);
 

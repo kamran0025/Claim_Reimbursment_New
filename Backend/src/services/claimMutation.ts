@@ -2,9 +2,10 @@ import "dotenv/config";
 import type {
   ClaimItemInput,
   CreateClaimInput,
+  ClaimMessageInput,
 } from "../validation/claimValidation.ts";
-import { ClaimStatus, Role } from "../../generated/prisma/enums.ts";
-import { assertOwner, type ScopeUser } from "./claimScope.ts";
+import { ClaimMessageType, ClaimStatus, Role } from "../../generated/prisma/enums.ts";
+import { assertClaimInScope, assertOwner, type ScopeUser } from "./claimScope.ts";
 import { ApiError, ErrorCode } from "./error.ts";
 import { prisma } from "../lib/prisma.ts";
 import { recordAudit } from "./auditLogService.ts";
@@ -18,6 +19,7 @@ import {
   assertCancellable,
   assertDecidable,
   assertEditable,
+  assertRespondable,
   assertSubmittable,
   isAtFinanceStage,
   requiresFinanceApproval,
@@ -27,6 +29,7 @@ import { recalculateClaimTotal } from "./claimTotalService.ts";
 import { storage } from "./storage/index.ts";
 import { resolveApprover } from "./approverAssignment.ts";
 import { startReviewClock } from "./approvalReminder.ts";
+import { serializeMessage } from "./serializers.ts";
 
 function validateItemInput(input: ClaimItemInput): void {
   const parsed = Date.parse(input.expenseDate);
@@ -435,4 +438,83 @@ export async function rejectClaim(user: { id: string; role: Role }, claimId: str
     });
   });
   return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+/**
+ * Posts a chat message on a claim. The sender decides what it means:
+ * - the claimant → a RESPONSE (status unchanged; restarts the reviewer's clock
+ *   if they were waiting on it);
+ * - the approver/Finance able to decide the claim → an INFO_REQUEST, which
+ *   moves the claim to INFO_REQUESTED.
+ * The claim stays INFO_REQUESTED until a reviewer approves or rejects it.
+ */
+export async function postClaimMessage(user: ScopeUser, claimId: string, input: ClaimMessageInput) {
+  const message = input.message.trim();
+  if (!message) {
+    throw new ApiError(ErrorCode.VALIDATION_ERROR, 'A message is required.', { field: 'message' });
+  }
+  await prisma.$transaction(async (tx) => {
+    const claim = await findClaimForUpdate(tx, claimId);
+    if (!claim) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, 'Claim not found.');
+
+    const isClaimant = claim.claimantId === user.id;
+    if (isClaimant) {
+      assertRespondable(claim);
+    } else if (user.role === Role.APPROVER || user.role === Role.FINANCE) {
+      assertDecidable(claim, user);
+    } else {
+      throw new ApiError(ErrorCode.CLAIM_NOT_OWNED, 'You can only send messages on your own claims.');
+    }
+
+    let attachedReceiptId: string | null = null;
+    if (input.attachedReceiptId) {
+      const receipt = await tx.receipt.findFirst({ where: { id: input.attachedReceiptId, claimId } });
+      if (!receipt) throw new ApiError(ErrorCode.RECEIPT_NOT_FOUND, 'Receipt not found.');
+      attachedReceiptId = receipt.id;
+    }
+
+    if (isClaimant) {
+      // The reply puts the ball back in the reviewer's court, so restart their review clock.
+      if (claim.status === ClaimStatus.INFO_REQUESTED) {
+        await tx.claim.update({ where: { id: claimId }, data: startReviewClock() });
+      }
+      await tx.claimMessage.create({
+        data: { claimId, senderId: user.id, type: ClaimMessageType.RESPONSE, message, attachedReceiptId },
+      });
+      await recordAudit(tx, {
+        claimId,
+        actorId: user.id,
+        action: 'CLAIM_INFO_RESPONDED',
+        oldStatus: claim.status,
+        newStatus: claim.status,
+      });
+    } else {
+      await tx.claim.update({ where: { id: claimId }, data: { status: ClaimStatus.INFO_REQUESTED } });
+      await tx.claimMessage.create({
+        data: { claimId, senderId: user.id, type: ClaimMessageType.INFO_REQUEST, message, attachedReceiptId },
+      });
+      await recordAudit(tx, {
+        claimId,
+        actorId: user.id,
+        action: 'CLAIM_INFO_REQUESTED',
+        oldStatus: claim.status,
+        newStatus: ClaimStatus.INFO_REQUESTED,
+        metadata: { message },
+      });
+    }
+  });
+  return buildClaimDetail(await loadClaimForMutation(claimId));
+}
+
+export async function listMessagesForClaim(user: ScopeUser, claimId: string) {
+  const claim = await prisma.claim.findUnique({ where: { id: claimId } });
+  if (!claim) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, 'Claim not found.');
+  assertClaimInScope(user, claim);
+
+  const messages = await prisma.claimMessage.findMany({
+    where: { claimId },
+    include: { sender: true, attachedReceipt: true },
+    orderBy: { createdAt: 'asc' },
+  });
+  return messages.map(serializeMessage);
 }
