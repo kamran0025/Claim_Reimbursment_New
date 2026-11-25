@@ -111,7 +111,13 @@ claimsRouter.post('/:id/cancel', async (req, res) => {
   const result = await cancelClaim(scopeUser(req), req.params.id);
   res.json(ok(result));
 })
-
+// resubmit claim
+claimsRouter.post(
+  '/:id/resubmit',
+  async (req, res) => {
+    const result = await resubmitClaim(scopeUser(req), req.params.id);
+    res.json(ok(result));
+  });
 // ---------------------------------------------------------------------------
 // Line items
 // ---------------------------------------------------------------------------

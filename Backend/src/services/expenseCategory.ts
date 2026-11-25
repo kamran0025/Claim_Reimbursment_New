@@ -1,5 +1,5 @@
 import { ClaimStatus } from "../../generated/prisma/browser.ts";
-import type { Prisma } from "../../generated/prisma/client.ts";
+import { Prisma } from "../../generated/prisma/client.ts";
 import { prisma } from "../lib/prisma.ts";
 import type { CreateCategoryInput, UpdateCategoryInput } from "../validation/categoryValidation.ts";
 import { ApiError, ErrorCode } from "./error.ts";
@@ -67,4 +67,22 @@ export async function requireItemCategory(tx: Prisma.TransactionClient, category
 
 export function isOverLimit(amount: Prisma.Decimal | number, limit: Prisma.Decimal | number | null): boolean {
   return limit != null && Number(amount) > Number(limit);
+}
+
+export async function deleteCategory(categoryId: string) {
+  await requireCategory(categoryId);
+  const inUse = await prisma.claimItem.count({ where: { categoryId } });
+  if (inUse > 0) {
+    throw new ApiError(
+      ErrorCode.CATEGORY_IN_USE,
+      `This category is used by ${inUse} line item${inUse === 1 ? '' : 's'} and can't be deleted.`,
+      { itemCount: inUse },
+    );
+  }
+  await prisma.expenseCategory.delete({ where: { id: categoryId } }).catch((err: unknown) => {
+    if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === 'P2003') {
+      throw new ApiError(ErrorCode.CATEGORY_IN_USE, "This category is used by line items and can't be deleted.");
+    }
+    throw err;
+  });
 }
