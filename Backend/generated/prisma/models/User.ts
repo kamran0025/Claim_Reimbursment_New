@@ -210,7 +210,6 @@ export type UserWhereInput = {
   claimsAssigned?: Prisma.ClaimListRelationFilter
   claimsDecided?: Prisma.ClaimListRelationFilter
   claimsEscalated?: Prisma.ClaimListRelationFilter
-  claimsRejected?: Prisma.ClaimListRelationFilter
   receiptsUploaded?: Prisma.ReceiptListRelationFilter
   messagesSent?: Prisma.ClaimMessageListRelationFilter
   auditLogsActed?: Prisma.AuditLogListRelationFilter
@@ -229,7 +228,6 @@ export type UserOrderByWithRelationInput = {
   claimsAssigned?: Prisma.ClaimOrderByRelationAggregateInput
   claimsDecided?: Prisma.ClaimOrderByRelationAggregateInput
   claimsEscalated?: Prisma.ClaimOrderByRelationAggregateInput
-  claimsRejected?: Prisma.ClaimOrderByRelationAggregateInput
   receiptsUploaded?: Prisma.ReceiptOrderByRelationAggregateInput
   messagesSent?: Prisma.ClaimMessageOrderByRelationAggregateInput
   auditLogsActed?: Prisma.AuditLogOrderByRelationAggregateInput
@@ -251,7 +249,6 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   claimsAssigned?: Prisma.ClaimListRelationFilter
   claimsDecided?: Prisma.ClaimListRelationFilter
   claimsEscalated?: Prisma.ClaimListRelationFilter
-  claimsRejected?: Prisma.ClaimListRelationFilter
   receiptsUploaded?: Prisma.ReceiptListRelationFilter
   messagesSent?: Prisma.ClaimMessageListRelationFilter
   auditLogsActed?: Prisma.AuditLogListRelationFilter
@@ -298,7 +295,6 @@ export type UserCreateInput = {
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -317,7 +313,6 @@ export type UserUncheckedCreateInput = {
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -336,7 +331,6 @@ export type UserUpdateInput = {
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -355,7 +349,6 @@ export type UserUncheckedUpdateInput = {
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -477,12 +470,6 @@ export type UserCreateNestedOneWithoutClaimsEscalatedInput = {
   connect?: Prisma.UserWhereUniqueInput
 }
 
-export type UserCreateNestedOneWithoutClaimsRejectedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsRejectedInput
-  connect?: Prisma.UserWhereUniqueInput
-}
-
 export type UserUpdateOneRequiredWithoutClaimsFiledNestedInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsFiledInput, Prisma.UserUncheckedCreateWithoutClaimsFiledInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsFiledInput
@@ -519,16 +506,6 @@ export type UserUpdateOneWithoutClaimsEscalatedNestedInput = {
   delete?: Prisma.UserWhereInput | boolean
   connect?: Prisma.UserWhereUniqueInput
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsEscalatedInput, Prisma.UserUpdateWithoutClaimsEscalatedInput>, Prisma.UserUncheckedUpdateWithoutClaimsEscalatedInput>
-}
-
-export type UserUpdateOneWithoutClaimsRejectedNestedInput = {
-  create?: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
-  connectOrCreate?: Prisma.UserCreateOrConnectWithoutClaimsRejectedInput
-  upsert?: Prisma.UserUpsertWithoutClaimsRejectedInput
-  disconnect?: Prisma.UserWhereInput | boolean
-  delete?: Prisma.UserWhereInput | boolean
-  connect?: Prisma.UserWhereUniqueInput
-  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutClaimsRejectedInput, Prisma.UserUpdateWithoutClaimsRejectedInput>, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
 }
 
 export type UserCreateNestedOneWithoutReceiptsUploadedInput = {
@@ -589,7 +566,6 @@ export type UserCreateWithoutClaimsFiledInput = {
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -607,7 +583,6 @@ export type UserUncheckedCreateWithoutClaimsFiledInput = {
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -630,7 +605,6 @@ export type UserCreateWithoutClaimsAssignedInput = {
   claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -648,7 +622,6 @@ export type UserUncheckedCreateWithoutClaimsAssignedInput = {
   claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -671,7 +644,6 @@ export type UserCreateWithoutClaimsDecidedInput = {
   claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -689,7 +661,6 @@ export type UserUncheckedCreateWithoutClaimsDecidedInput = {
   claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -712,7 +683,6 @@ export type UserCreateWithoutClaimsEscalatedInput = {
   claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
@@ -730,7 +700,6 @@ export type UserUncheckedCreateWithoutClaimsEscalatedInput = {
   claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
@@ -739,47 +708,6 @@ export type UserUncheckedCreateWithoutClaimsEscalatedInput = {
 export type UserCreateOrConnectWithoutClaimsEscalatedInput = {
   where: Prisma.UserWhereUniqueInput
   create: Prisma.XOR<Prisma.UserCreateWithoutClaimsEscalatedInput, Prisma.UserUncheckedCreateWithoutClaimsEscalatedInput>
-}
-
-export type UserCreateWithoutClaimsRejectedInput = {
-  id?: string
-  name: string
-  email: string
-  passwordHash: string
-  role: $Enums.Role
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  claimsFiled?: Prisma.ClaimCreateNestedManyWithoutClaimantInput
-  claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
-  claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
-  claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
-  messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
-  auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
-}
-
-export type UserUncheckedCreateWithoutClaimsRejectedInput = {
-  id?: string
-  name: string
-  email: string
-  passwordHash: string
-  role: $Enums.Role
-  isActive?: boolean
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  claimsFiled?: Prisma.ClaimUncheckedCreateNestedManyWithoutClaimantInput
-  claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
-  claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
-  claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
-  messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
-  auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
-}
-
-export type UserCreateOrConnectWithoutClaimsRejectedInput = {
-  where: Prisma.UserWhereUniqueInput
-  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
 }
 
 export type UserUpsertWithoutClaimsFiledInput = {
@@ -805,7 +733,6 @@ export type UserUpdateWithoutClaimsFiledInput = {
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -823,7 +750,6 @@ export type UserUncheckedUpdateWithoutClaimsFiledInput = {
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -852,7 +778,6 @@ export type UserUpdateWithoutClaimsAssignedInput = {
   claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -870,7 +795,6 @@ export type UserUncheckedUpdateWithoutClaimsAssignedInput = {
   claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -899,7 +823,6 @@ export type UserUpdateWithoutClaimsDecidedInput = {
   claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -917,7 +840,6 @@ export type UserUncheckedUpdateWithoutClaimsDecidedInput = {
   claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -946,7 +868,6 @@ export type UserUpdateWithoutClaimsEscalatedInput = {
   claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
@@ -964,54 +885,6 @@ export type UserUncheckedUpdateWithoutClaimsEscalatedInput = {
   claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
-  receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
-  messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
-  auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
-}
-
-export type UserUpsertWithoutClaimsRejectedInput = {
-  update: Prisma.XOR<Prisma.UserUpdateWithoutClaimsRejectedInput, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
-  create: Prisma.XOR<Prisma.UserCreateWithoutClaimsRejectedInput, Prisma.UserUncheckedCreateWithoutClaimsRejectedInput>
-  where?: Prisma.UserWhereInput
-}
-
-export type UserUpdateToOneWithWhereWithoutClaimsRejectedInput = {
-  where?: Prisma.UserWhereInput
-  data: Prisma.XOR<Prisma.UserUpdateWithoutClaimsRejectedInput, Prisma.UserUncheckedUpdateWithoutClaimsRejectedInput>
-}
-
-export type UserUpdateWithoutClaimsRejectedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  claimsFiled?: Prisma.ClaimUpdateManyWithoutClaimantNestedInput
-  claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
-  claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
-  claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
-  messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
-  auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
-}
-
-export type UserUncheckedUpdateWithoutClaimsRejectedInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  name?: Prisma.StringFieldUpdateOperationsInput | string
-  email?: Prisma.StringFieldUpdateOperationsInput | string
-  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
-  role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
-  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  claimsFiled?: Prisma.ClaimUncheckedUpdateManyWithoutClaimantNestedInput
-  claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
-  claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
-  claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
@@ -1030,7 +903,6 @@ export type UserCreateWithoutReceiptsUploadedInput = {
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -1048,7 +920,6 @@ export type UserUncheckedCreateWithoutReceiptsUploadedInput = {
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -1082,7 +953,6 @@ export type UserUpdateWithoutReceiptsUploadedInput = {
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -1100,7 +970,6 @@ export type UserUncheckedUpdateWithoutReceiptsUploadedInput = {
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -1118,7 +987,6 @@ export type UserCreateWithoutMessagesSentInput = {
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   auditLogsActed?: Prisma.AuditLogCreateNestedManyWithoutActorInput
 }
@@ -1136,7 +1004,6 @@ export type UserUncheckedCreateWithoutMessagesSentInput = {
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   auditLogsActed?: Prisma.AuditLogUncheckedCreateNestedManyWithoutActorInput
 }
@@ -1170,7 +1037,6 @@ export type UserUpdateWithoutMessagesSentInput = {
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   auditLogsActed?: Prisma.AuditLogUpdateManyWithoutActorNestedInput
 }
@@ -1188,7 +1054,6 @@ export type UserUncheckedUpdateWithoutMessagesSentInput = {
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   auditLogsActed?: Prisma.AuditLogUncheckedUpdateManyWithoutActorNestedInput
 }
@@ -1206,7 +1071,6 @@ export type UserCreateWithoutAuditLogsActedInput = {
   claimsAssigned?: Prisma.ClaimCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageCreateNestedManyWithoutSenderInput
 }
@@ -1224,7 +1088,6 @@ export type UserUncheckedCreateWithoutAuditLogsActedInput = {
   claimsAssigned?: Prisma.ClaimUncheckedCreateNestedManyWithoutAssignedApproverInput
   claimsDecided?: Prisma.ClaimUncheckedCreateNestedManyWithoutDecidedByInput
   claimsEscalated?: Prisma.ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput
-  claimsRejected?: Prisma.ClaimUncheckedCreateNestedManyWithoutRejectedByInput
   receiptsUploaded?: Prisma.ReceiptUncheckedCreateNestedManyWithoutUploadedByInput
   messagesSent?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutSenderInput
 }
@@ -1258,7 +1121,6 @@ export type UserUpdateWithoutAuditLogsActedInput = {
   claimsAssigned?: Prisma.ClaimUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUpdateManyWithoutSenderNestedInput
 }
@@ -1276,7 +1138,6 @@ export type UserUncheckedUpdateWithoutAuditLogsActedInput = {
   claimsAssigned?: Prisma.ClaimUncheckedUpdateManyWithoutAssignedApproverNestedInput
   claimsDecided?: Prisma.ClaimUncheckedUpdateManyWithoutDecidedByNestedInput
   claimsEscalated?: Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput
-  claimsRejected?: Prisma.ClaimUncheckedUpdateManyWithoutRejectedByNestedInput
   receiptsUploaded?: Prisma.ReceiptUncheckedUpdateManyWithoutUploadedByNestedInput
   messagesSent?: Prisma.ClaimMessageUncheckedUpdateManyWithoutSenderNestedInput
 }
@@ -1291,7 +1152,6 @@ export type UserCountOutputType = {
   claimsAssigned: number
   claimsDecided: number
   claimsEscalated: number
-  claimsRejected: number
   receiptsUploaded: number
   messagesSent: number
   auditLogsActed: number
@@ -1302,7 +1162,6 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   claimsAssigned?: boolean | UserCountOutputTypeCountClaimsAssignedArgs
   claimsDecided?: boolean | UserCountOutputTypeCountClaimsDecidedArgs
   claimsEscalated?: boolean | UserCountOutputTypeCountClaimsEscalatedArgs
-  claimsRejected?: boolean | UserCountOutputTypeCountClaimsRejectedArgs
   receiptsUploaded?: boolean | UserCountOutputTypeCountReceiptsUploadedArgs
   messagesSent?: boolean | UserCountOutputTypeCountMessagesSentArgs
   auditLogsActed?: boolean | UserCountOutputTypeCountAuditLogsActedArgs
@@ -1349,13 +1208,6 @@ export type UserCountOutputTypeCountClaimsEscalatedArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
-export type UserCountOutputTypeCountClaimsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ClaimWhereInput
-}
-
-/**
- * UserCountOutputType without action
- */
 export type UserCountOutputTypeCountReceiptsUploadedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.ReceiptWhereInput
 }
@@ -1388,7 +1240,6 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   claimsAssigned?: boolean | Prisma.User$claimsAssignedArgs<ExtArgs>
   claimsDecided?: boolean | Prisma.User$claimsDecidedArgs<ExtArgs>
   claimsEscalated?: boolean | Prisma.User$claimsEscalatedArgs<ExtArgs>
-  claimsRejected?: boolean | Prisma.User$claimsRejectedArgs<ExtArgs>
   receiptsUploaded?: boolean | Prisma.User$receiptsUploadedArgs<ExtArgs>
   messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
   auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
@@ -1434,7 +1285,6 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   claimsAssigned?: boolean | Prisma.User$claimsAssignedArgs<ExtArgs>
   claimsDecided?: boolean | Prisma.User$claimsDecidedArgs<ExtArgs>
   claimsEscalated?: boolean | Prisma.User$claimsEscalatedArgs<ExtArgs>
-  claimsRejected?: boolean | Prisma.User$claimsRejectedArgs<ExtArgs>
   receiptsUploaded?: boolean | Prisma.User$receiptsUploadedArgs<ExtArgs>
   messagesSent?: boolean | Prisma.User$messagesSentArgs<ExtArgs>
   auditLogsActed?: boolean | Prisma.User$auditLogsActedArgs<ExtArgs>
@@ -1450,7 +1300,6 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     claimsAssigned: Prisma.$ClaimPayload<ExtArgs>[]
     claimsDecided: Prisma.$ClaimPayload<ExtArgs>[]
     claimsEscalated: Prisma.$ClaimPayload<ExtArgs>[]
-    claimsRejected: Prisma.$ClaimPayload<ExtArgs>[]
     receiptsUploaded: Prisma.$ReceiptPayload<ExtArgs>[]
     messagesSent: Prisma.$ClaimMessagePayload<ExtArgs>[]
     auditLogsActed: Prisma.$AuditLogPayload<ExtArgs>[]
@@ -1862,7 +1711,6 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   claimsAssigned<T extends Prisma.User$claimsAssignedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsAssignedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claimsDecided<T extends Prisma.User$claimsDecidedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsDecidedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claimsEscalated<T extends Prisma.User$claimsEscalatedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsEscalatedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  claimsRejected<T extends Prisma.User$claimsRejectedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$claimsRejectedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receiptsUploaded<T extends Prisma.User$receiptsUploadedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$receiptsUploadedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   messagesSent<T extends Prisma.User$messagesSentArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$messagesSentArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditLogsActed<T extends Prisma.User$auditLogsActedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditLogsActedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AuditLogPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -2371,30 +2219,6 @@ export type User$claimsDecidedArgs<ExtArgs extends runtime.Types.Extensions.Inte
  * User.claimsEscalated
  */
 export type User$claimsEscalatedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Claim
-   */
-  select?: Prisma.ClaimSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the Claim
-   */
-  omit?: Prisma.ClaimOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ClaimInclude<ExtArgs> | null
-  where?: Prisma.ClaimWhereInput
-  orderBy?: Prisma.ClaimOrderByWithRelationInput | Prisma.ClaimOrderByWithRelationInput[]
-  cursor?: Prisma.ClaimWhereUniqueInput
-  take?: number
-  skip?: number
-  distinct?: Prisma.ClaimScalarFieldEnum | Prisma.ClaimScalarFieldEnum[]
-}
-
-/**
- * User.claimsRejected
- */
-export type User$claimsRejectedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the Claim
    */

@@ -1006,8 +1006,6 @@ export const ClaimScalarFieldEnum = {
   approverApprovedById: 'approverApprovedById',
   approverApprovedAt: 'approverApprovedAt',
   rejectionReason: 'rejectionReason',
-  rejectedById: 'rejectedById',
-  rejectedAt: 'rejectedAt',
   submittedAt: 'submittedAt',
   submissionCycle: 'submissionCycle',
   assignedAt: 'assignedAt',

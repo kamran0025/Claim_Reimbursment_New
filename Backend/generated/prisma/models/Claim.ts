@@ -50,8 +50,6 @@ export type ClaimMinAggregateOutputType = {
   approverApprovedById: string | null
   approverApprovedAt: Date | null
   rejectionReason: string | null
-  rejectedById: string | null
-  rejectedAt: Date | null
   submittedAt: Date | null
   submissionCycle: number | null
   assignedAt: Date | null
@@ -73,8 +71,6 @@ export type ClaimMaxAggregateOutputType = {
   approverApprovedById: string | null
   approverApprovedAt: Date | null
   rejectionReason: string | null
-  rejectedById: string | null
-  rejectedAt: Date | null
   submittedAt: Date | null
   submissionCycle: number | null
   assignedAt: Date | null
@@ -96,8 +92,6 @@ export type ClaimCountAggregateOutputType = {
   approverApprovedById: number
   approverApprovedAt: number
   rejectionReason: number
-  rejectedById: number
-  rejectedAt: number
   submittedAt: number
   submissionCycle: number
   assignedAt: number
@@ -133,8 +127,6 @@ export type ClaimMinAggregateInputType = {
   approverApprovedById?: true
   approverApprovedAt?: true
   rejectionReason?: true
-  rejectedById?: true
-  rejectedAt?: true
   submittedAt?: true
   submissionCycle?: true
   assignedAt?: true
@@ -156,8 +148,6 @@ export type ClaimMaxAggregateInputType = {
   approverApprovedById?: true
   approverApprovedAt?: true
   rejectionReason?: true
-  rejectedById?: true
-  rejectedAt?: true
   submittedAt?: true
   submissionCycle?: true
   assignedAt?: true
@@ -179,8 +169,6 @@ export type ClaimCountAggregateInputType = {
   approverApprovedById?: true
   approverApprovedAt?: true
   rejectionReason?: true
-  rejectedById?: true
-  rejectedAt?: true
   submittedAt?: true
   submissionCycle?: true
   assignedAt?: true
@@ -289,8 +277,6 @@ export type ClaimGroupByOutputType = {
   approverApprovedById: string | null
   approverApprovedAt: Date | null
   rejectionReason: string | null
-  rejectedById: string | null
-  rejectedAt: Date | null
   submittedAt: Date | null
   submissionCycle: number
   assignedAt: Date | null
@@ -335,8 +321,6 @@ export type ClaimWhereInput = {
   approverApprovedById?: Prisma.StringNullableFilter<"Claim"> | string | null
   approverApprovedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedById?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submissionCycle?: Prisma.IntFilter<"Claim"> | number
   assignedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
@@ -348,7 +332,6 @@ export type ClaimWhereInput = {
   assignedApprover?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   decidedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approverApprovedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  rejectedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   claimItems?: Prisma.ClaimItemListRelationFilter
   receipts?: Prisma.ReceiptListRelationFilter
   claimMessages?: Prisma.ClaimMessageListRelationFilter
@@ -367,8 +350,6 @@ export type ClaimOrderByWithRelationInput = {
   approverApprovedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approverApprovedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
-  rejectedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionCycle?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -380,7 +361,6 @@ export type ClaimOrderByWithRelationInput = {
   assignedApprover?: Prisma.UserOrderByWithRelationInput
   decidedBy?: Prisma.UserOrderByWithRelationInput
   approverApprovedBy?: Prisma.UserOrderByWithRelationInput
-  rejectedBy?: Prisma.UserOrderByWithRelationInput
   claimItems?: Prisma.ClaimItemOrderByRelationAggregateInput
   receipts?: Prisma.ReceiptOrderByRelationAggregateInput
   claimMessages?: Prisma.ClaimMessageOrderByRelationAggregateInput
@@ -402,8 +382,6 @@ export type ClaimWhereUniqueInput = Prisma.AtLeast<{
   approverApprovedById?: Prisma.StringNullableFilter<"Claim"> | string | null
   approverApprovedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedById?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submissionCycle?: Prisma.IntFilter<"Claim"> | number
   assignedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
@@ -415,7 +393,6 @@ export type ClaimWhereUniqueInput = Prisma.AtLeast<{
   assignedApprover?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   decidedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   approverApprovedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
-  rejectedBy?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   claimItems?: Prisma.ClaimItemListRelationFilter
   receipts?: Prisma.ReceiptListRelationFilter
   claimMessages?: Prisma.ClaimMessageListRelationFilter
@@ -434,8 +411,6 @@ export type ClaimOrderByWithAggregationInput = {
   approverApprovedById?: Prisma.SortOrderInput | Prisma.SortOrder
   approverApprovedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   rejectionReason?: Prisma.SortOrderInput | Prisma.SortOrder
-  rejectedById?: Prisma.SortOrderInput | Prisma.SortOrder
-  rejectedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submittedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   submissionCycle?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -465,8 +440,6 @@ export type ClaimScalarWhereWithAggregatesInput = {
   approverApprovedById?: Prisma.StringNullableWithAggregatesFilter<"Claim"> | string | null
   approverApprovedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Claim"> | Date | string | null
   rejectionReason?: Prisma.StringNullableWithAggregatesFilter<"Claim"> | string | null
-  rejectedById?: Prisma.StringNullableWithAggregatesFilter<"Claim"> | string | null
-  rejectedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Claim"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Claim"> | Date | string | null
   submissionCycle?: Prisma.IntWithAggregatesFilter<"Claim"> | number
   assignedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"Claim"> | Date | string | null
@@ -484,7 +457,6 @@ export type ClaimCreateInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -496,7 +468,6 @@ export type ClaimCreateInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -515,8 +486,6 @@ export type ClaimUncheckedCreateInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -538,7 +507,6 @@ export type ClaimUpdateInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -550,7 +518,6 @@ export type ClaimUpdateInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -569,8 +536,6 @@ export type ClaimUncheckedUpdateInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -596,8 +561,6 @@ export type ClaimCreateManyInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -615,7 +578,6 @@ export type ClaimUpdateManyMutationInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -637,8 +599,6 @@ export type ClaimUncheckedUpdateManyInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -670,8 +630,6 @@ export type ClaimCountOrderByAggregateInput = {
   approverApprovedById?: Prisma.SortOrder
   approverApprovedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  rejectedById?: Prisma.SortOrder
-  rejectedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionCycle?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -699,8 +657,6 @@ export type ClaimMaxOrderByAggregateInput = {
   approverApprovedById?: Prisma.SortOrder
   approverApprovedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  rejectedById?: Prisma.SortOrder
-  rejectedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionCycle?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -722,8 +678,6 @@ export type ClaimMinOrderByAggregateInput = {
   approverApprovedById?: Prisma.SortOrder
   approverApprovedAt?: Prisma.SortOrder
   rejectionReason?: Prisma.SortOrder
-  rejectedById?: Prisma.SortOrder
-  rejectedAt?: Prisma.SortOrder
   submittedAt?: Prisma.SortOrder
   submissionCycle?: Prisma.SortOrder
   assignedAt?: Prisma.SortOrder
@@ -772,13 +726,6 @@ export type ClaimCreateNestedManyWithoutApproverApprovedByInput = {
   connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
 }
 
-export type ClaimCreateNestedManyWithoutRejectedByInput = {
-  create?: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput> | Prisma.ClaimCreateWithoutRejectedByInput[] | Prisma.ClaimUncheckedCreateWithoutRejectedByInput[]
-  connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutRejectedByInput | Prisma.ClaimCreateOrConnectWithoutRejectedByInput[]
-  createMany?: Prisma.ClaimCreateManyRejectedByInputEnvelope
-  connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-}
-
 export type ClaimUncheckedCreateNestedManyWithoutClaimantInput = {
   create?: Prisma.XOR<Prisma.ClaimCreateWithoutClaimantInput, Prisma.ClaimUncheckedCreateWithoutClaimantInput> | Prisma.ClaimCreateWithoutClaimantInput[] | Prisma.ClaimUncheckedCreateWithoutClaimantInput[]
   connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutClaimantInput | Prisma.ClaimCreateOrConnectWithoutClaimantInput[]
@@ -804,13 +751,6 @@ export type ClaimUncheckedCreateNestedManyWithoutApproverApprovedByInput = {
   create?: Prisma.XOR<Prisma.ClaimCreateWithoutApproverApprovedByInput, Prisma.ClaimUncheckedCreateWithoutApproverApprovedByInput> | Prisma.ClaimCreateWithoutApproverApprovedByInput[] | Prisma.ClaimUncheckedCreateWithoutApproverApprovedByInput[]
   connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutApproverApprovedByInput | Prisma.ClaimCreateOrConnectWithoutApproverApprovedByInput[]
   createMany?: Prisma.ClaimCreateManyApproverApprovedByInputEnvelope
-  connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-}
-
-export type ClaimUncheckedCreateNestedManyWithoutRejectedByInput = {
-  create?: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput> | Prisma.ClaimCreateWithoutRejectedByInput[] | Prisma.ClaimUncheckedCreateWithoutRejectedByInput[]
-  connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutRejectedByInput | Prisma.ClaimCreateOrConnectWithoutRejectedByInput[]
-  createMany?: Prisma.ClaimCreateManyRejectedByInputEnvelope
   connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
 }
 
@@ -870,20 +810,6 @@ export type ClaimUpdateManyWithoutApproverApprovedByNestedInput = {
   deleteMany?: Prisma.ClaimScalarWhereInput | Prisma.ClaimScalarWhereInput[]
 }
 
-export type ClaimUpdateManyWithoutRejectedByNestedInput = {
-  create?: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput> | Prisma.ClaimCreateWithoutRejectedByInput[] | Prisma.ClaimUncheckedCreateWithoutRejectedByInput[]
-  connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutRejectedByInput | Prisma.ClaimCreateOrConnectWithoutRejectedByInput[]
-  upsert?: Prisma.ClaimUpsertWithWhereUniqueWithoutRejectedByInput | Prisma.ClaimUpsertWithWhereUniqueWithoutRejectedByInput[]
-  createMany?: Prisma.ClaimCreateManyRejectedByInputEnvelope
-  set?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  disconnect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  delete?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  update?: Prisma.ClaimUpdateWithWhereUniqueWithoutRejectedByInput | Prisma.ClaimUpdateWithWhereUniqueWithoutRejectedByInput[]
-  updateMany?: Prisma.ClaimUpdateManyWithWhereWithoutRejectedByInput | Prisma.ClaimUpdateManyWithWhereWithoutRejectedByInput[]
-  deleteMany?: Prisma.ClaimScalarWhereInput | Prisma.ClaimScalarWhereInput[]
-}
-
 export type ClaimUncheckedUpdateManyWithoutClaimantNestedInput = {
   create?: Prisma.XOR<Prisma.ClaimCreateWithoutClaimantInput, Prisma.ClaimUncheckedCreateWithoutClaimantInput> | Prisma.ClaimCreateWithoutClaimantInput[] | Prisma.ClaimUncheckedCreateWithoutClaimantInput[]
   connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutClaimantInput | Prisma.ClaimCreateOrConnectWithoutClaimantInput[]
@@ -937,20 +863,6 @@ export type ClaimUncheckedUpdateManyWithoutApproverApprovedByNestedInput = {
   connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
   update?: Prisma.ClaimUpdateWithWhereUniqueWithoutApproverApprovedByInput | Prisma.ClaimUpdateWithWhereUniqueWithoutApproverApprovedByInput[]
   updateMany?: Prisma.ClaimUpdateManyWithWhereWithoutApproverApprovedByInput | Prisma.ClaimUpdateManyWithWhereWithoutApproverApprovedByInput[]
-  deleteMany?: Prisma.ClaimScalarWhereInput | Prisma.ClaimScalarWhereInput[]
-}
-
-export type ClaimUncheckedUpdateManyWithoutRejectedByNestedInput = {
-  create?: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput> | Prisma.ClaimCreateWithoutRejectedByInput[] | Prisma.ClaimUncheckedCreateWithoutRejectedByInput[]
-  connectOrCreate?: Prisma.ClaimCreateOrConnectWithoutRejectedByInput | Prisma.ClaimCreateOrConnectWithoutRejectedByInput[]
-  upsert?: Prisma.ClaimUpsertWithWhereUniqueWithoutRejectedByInput | Prisma.ClaimUpsertWithWhereUniqueWithoutRejectedByInput[]
-  createMany?: Prisma.ClaimCreateManyRejectedByInputEnvelope
-  set?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  disconnect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  delete?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  connect?: Prisma.ClaimWhereUniqueInput | Prisma.ClaimWhereUniqueInput[]
-  update?: Prisma.ClaimUpdateWithWhereUniqueWithoutRejectedByInput | Prisma.ClaimUpdateWithWhereUniqueWithoutRejectedByInput[]
-  updateMany?: Prisma.ClaimUpdateManyWithWhereWithoutRejectedByInput | Prisma.ClaimUpdateManyWithWhereWithoutRejectedByInput[]
   deleteMany?: Prisma.ClaimScalarWhereInput | Prisma.ClaimScalarWhereInput[]
 }
 
@@ -1046,7 +958,6 @@ export type ClaimCreateWithoutClaimantInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1057,7 +968,6 @@ export type ClaimCreateWithoutClaimantInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -1075,8 +985,6 @@ export type ClaimUncheckedCreateWithoutClaimantInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1108,7 +1016,6 @@ export type ClaimCreateWithoutAssignedApproverInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1119,7 +1026,6 @@ export type ClaimCreateWithoutAssignedApproverInput = {
   claimant: Prisma.UserCreateNestedOneWithoutClaimsFiledInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -1137,8 +1043,6 @@ export type ClaimUncheckedCreateWithoutAssignedApproverInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1170,7 +1074,6 @@ export type ClaimCreateWithoutDecidedByInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1181,7 +1084,6 @@ export type ClaimCreateWithoutDecidedByInput = {
   claimant: Prisma.UserCreateNestedOneWithoutClaimsFiledInput
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -1199,8 +1101,6 @@ export type ClaimUncheckedCreateWithoutDecidedByInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1232,7 +1132,6 @@ export type ClaimCreateWithoutApproverApprovedByInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1243,7 +1142,6 @@ export type ClaimCreateWithoutApproverApprovedByInput = {
   claimant: Prisma.UserCreateNestedOneWithoutClaimsFiledInput
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -1261,8 +1159,6 @@ export type ClaimUncheckedCreateWithoutApproverApprovedByInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1283,68 +1179,6 @@ export type ClaimCreateOrConnectWithoutApproverApprovedByInput = {
 
 export type ClaimCreateManyApproverApprovedByInputEnvelope = {
   data: Prisma.ClaimCreateManyApproverApprovedByInput | Prisma.ClaimCreateManyApproverApprovedByInput[]
-  skipDuplicates?: boolean
-}
-
-export type ClaimCreateWithoutRejectedByInput = {
-  id?: string
-  title: string
-  status?: $Enums.ClaimStatus
-  decidedAt?: Date | string | null
-  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedAt?: Date | string | null
-  rejectionReason?: string | null
-  rejectedAt?: Date | string | null
-  submittedAt?: Date | string | null
-  submissionCycle?: number
-  assignedAt?: Date | string | null
-  lastRemindedAt?: Date | string | null
-  reminderCount?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  claimant: Prisma.UserCreateNestedOneWithoutClaimsFiledInput
-  assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
-  decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
-  approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
-  receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
-  claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
-  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutClaimInput
-}
-
-export type ClaimUncheckedCreateWithoutRejectedByInput = {
-  id?: string
-  claimantId: string
-  title: string
-  status?: $Enums.ClaimStatus
-  assignedApproverId?: string | null
-  decidedById?: string | null
-  decidedAt?: Date | string | null
-  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedById?: string | null
-  approverApprovedAt?: Date | string | null
-  rejectionReason?: string | null
-  rejectedAt?: Date | string | null
-  submittedAt?: Date | string | null
-  submissionCycle?: number
-  assignedAt?: Date | string | null
-  lastRemindedAt?: Date | string | null
-  reminderCount?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-  claimItems?: Prisma.ClaimItemUncheckedCreateNestedManyWithoutClaimInput
-  receipts?: Prisma.ReceiptUncheckedCreateNestedManyWithoutClaimInput
-  claimMessages?: Prisma.ClaimMessageUncheckedCreateNestedManyWithoutClaimInput
-  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutClaimInput
-}
-
-export type ClaimCreateOrConnectWithoutRejectedByInput = {
-  where: Prisma.ClaimWhereUniqueInput
-  create: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput>
-}
-
-export type ClaimCreateManyRejectedByInputEnvelope = {
-  data: Prisma.ClaimCreateManyRejectedByInput | Prisma.ClaimCreateManyRejectedByInput[]
   skipDuplicates?: boolean
 }
 
@@ -1379,8 +1213,6 @@ export type ClaimScalarWhereInput = {
   approverApprovedById?: Prisma.StringNullableFilter<"Claim"> | string | null
   approverApprovedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   rejectionReason?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedById?: Prisma.StringNullableFilter<"Claim"> | string | null
-  rejectedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submittedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
   submissionCycle?: Prisma.IntFilter<"Claim"> | number
   assignedAt?: Prisma.DateTimeNullableFilter<"Claim"> | Date | string | null
@@ -1438,22 +1270,6 @@ export type ClaimUpdateManyWithWhereWithoutApproverApprovedByInput = {
   data: Prisma.XOR<Prisma.ClaimUpdateManyMutationInput, Prisma.ClaimUncheckedUpdateManyWithoutApproverApprovedByInput>
 }
 
-export type ClaimUpsertWithWhereUniqueWithoutRejectedByInput = {
-  where: Prisma.ClaimWhereUniqueInput
-  update: Prisma.XOR<Prisma.ClaimUpdateWithoutRejectedByInput, Prisma.ClaimUncheckedUpdateWithoutRejectedByInput>
-  create: Prisma.XOR<Prisma.ClaimCreateWithoutRejectedByInput, Prisma.ClaimUncheckedCreateWithoutRejectedByInput>
-}
-
-export type ClaimUpdateWithWhereUniqueWithoutRejectedByInput = {
-  where: Prisma.ClaimWhereUniqueInput
-  data: Prisma.XOR<Prisma.ClaimUpdateWithoutRejectedByInput, Prisma.ClaimUncheckedUpdateWithoutRejectedByInput>
-}
-
-export type ClaimUpdateManyWithWhereWithoutRejectedByInput = {
-  where: Prisma.ClaimScalarWhereInput
-  data: Prisma.XOR<Prisma.ClaimUpdateManyMutationInput, Prisma.ClaimUncheckedUpdateManyWithoutRejectedByInput>
-}
-
 export type ClaimCreateWithoutClaimItemsInput = {
   id?: string
   title: string
@@ -1462,7 +1278,6 @@ export type ClaimCreateWithoutClaimItemsInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1474,7 +1289,6 @@ export type ClaimCreateWithoutClaimItemsInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutClaimInput
@@ -1492,8 +1306,6 @@ export type ClaimUncheckedCreateWithoutClaimItemsInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1530,7 +1342,6 @@ export type ClaimUpdateWithoutClaimItemsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1542,7 +1353,6 @@ export type ClaimUpdateWithoutClaimItemsInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutClaimNestedInput
@@ -1560,8 +1370,6 @@ export type ClaimUncheckedUpdateWithoutClaimItemsInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1582,7 +1390,6 @@ export type ClaimCreateWithoutReceiptsInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1594,7 +1401,6 @@ export type ClaimCreateWithoutReceiptsInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutClaimInput
@@ -1612,8 +1418,6 @@ export type ClaimUncheckedCreateWithoutReceiptsInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1650,7 +1454,6 @@ export type ClaimUpdateWithoutReceiptsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1662,7 +1465,6 @@ export type ClaimUpdateWithoutReceiptsInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutClaimNestedInput
@@ -1680,8 +1482,6 @@ export type ClaimUncheckedUpdateWithoutReceiptsInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1702,7 +1502,6 @@ export type ClaimCreateWithoutClaimMessagesInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1714,7 +1513,6 @@ export type ClaimCreateWithoutClaimMessagesInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutClaimInput
@@ -1732,8 +1530,6 @@ export type ClaimUncheckedCreateWithoutClaimMessagesInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1770,7 +1566,6 @@ export type ClaimUpdateWithoutClaimMessagesInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1782,7 +1577,6 @@ export type ClaimUpdateWithoutClaimMessagesInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   auditLogs?: Prisma.AuditLogUpdateManyWithoutClaimNestedInput
@@ -1800,8 +1594,6 @@ export type ClaimUncheckedUpdateWithoutClaimMessagesInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1822,7 +1614,6 @@ export type ClaimCreateWithoutAuditLogsInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1834,7 +1625,6 @@ export type ClaimCreateWithoutAuditLogsInput = {
   assignedApprover?: Prisma.UserCreateNestedOneWithoutClaimsAssignedInput
   decidedBy?: Prisma.UserCreateNestedOneWithoutClaimsDecidedInput
   approverApprovedBy?: Prisma.UserCreateNestedOneWithoutClaimsEscalatedInput
-  rejectedBy?: Prisma.UserCreateNestedOneWithoutClaimsRejectedInput
   claimItems?: Prisma.ClaimItemCreateNestedManyWithoutClaimInput
   receipts?: Prisma.ReceiptCreateNestedManyWithoutClaimInput
   claimMessages?: Prisma.ClaimMessageCreateNestedManyWithoutClaimInput
@@ -1852,8 +1642,6 @@ export type ClaimUncheckedCreateWithoutAuditLogsInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1890,7 +1678,6 @@ export type ClaimUpdateWithoutAuditLogsInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1902,7 +1689,6 @@ export type ClaimUpdateWithoutAuditLogsInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -1920,8 +1706,6 @@ export type ClaimUncheckedUpdateWithoutAuditLogsInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1945,8 +1729,6 @@ export type ClaimCreateManyClaimantInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1967,8 +1749,6 @@ export type ClaimCreateManyAssignedApproverInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -1989,8 +1769,6 @@ export type ClaimCreateManyDecidedByInput = {
   approverApprovedById?: string | null
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -2011,30 +1789,6 @@ export type ClaimCreateManyApproverApprovedByInput = {
   total?: runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Date | string | null
   rejectionReason?: string | null
-  rejectedById?: string | null
-  rejectedAt?: Date | string | null
-  submittedAt?: Date | string | null
-  submissionCycle?: number
-  assignedAt?: Date | string | null
-  lastRemindedAt?: Date | string | null
-  reminderCount?: number
-  createdAt?: Date | string
-  updatedAt?: Date | string
-}
-
-export type ClaimCreateManyRejectedByInput = {
-  id?: string
-  claimantId: string
-  title: string
-  status?: $Enums.ClaimStatus
-  assignedApproverId?: string | null
-  decidedById?: string | null
-  decidedAt?: Date | string | null
-  total?: runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedById?: string | null
-  approverApprovedAt?: Date | string | null
-  rejectionReason?: string | null
-  rejectedAt?: Date | string | null
   submittedAt?: Date | string | null
   submissionCycle?: number
   assignedAt?: Date | string | null
@@ -2052,7 +1806,6 @@ export type ClaimUpdateWithoutClaimantInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2063,7 +1816,6 @@ export type ClaimUpdateWithoutClaimantInput = {
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -2081,8 +1833,6 @@ export type ClaimUncheckedUpdateWithoutClaimantInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2107,8 +1857,6 @@ export type ClaimUncheckedUpdateManyWithoutClaimantInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2126,7 +1874,6 @@ export type ClaimUpdateWithoutAssignedApproverInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2137,7 +1884,6 @@ export type ClaimUpdateWithoutAssignedApproverInput = {
   claimant?: Prisma.UserUpdateOneRequiredWithoutClaimsFiledNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -2155,8 +1901,6 @@ export type ClaimUncheckedUpdateWithoutAssignedApproverInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2181,8 +1925,6 @@ export type ClaimUncheckedUpdateManyWithoutAssignedApproverInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2200,7 +1942,6 @@ export type ClaimUpdateWithoutDecidedByInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2211,7 +1952,6 @@ export type ClaimUpdateWithoutDecidedByInput = {
   claimant?: Prisma.UserUpdateOneRequiredWithoutClaimsFiledNestedInput
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -2229,8 +1969,6 @@ export type ClaimUncheckedUpdateWithoutDecidedByInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2255,8 +1993,6 @@ export type ClaimUncheckedUpdateManyWithoutDecidedByInput = {
   approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2274,7 +2010,6 @@ export type ClaimUpdateWithoutApproverApprovedByInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2285,7 +2020,6 @@ export type ClaimUpdateWithoutApproverApprovedByInput = {
   claimant?: Prisma.UserUpdateOneRequiredWithoutClaimsFiledNestedInput
   assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
   decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
-  rejectedBy?: Prisma.UserUpdateOneWithoutClaimsRejectedNestedInput
   claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
   receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
   claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
@@ -2303,8 +2037,6 @@ export type ClaimUncheckedUpdateWithoutApproverApprovedByInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2329,82 +2061,6 @@ export type ClaimUncheckedUpdateManyWithoutApproverApprovedByInput = {
   total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-}
-
-export type ClaimUpdateWithoutRejectedByInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumClaimStatusFieldUpdateOperationsInput | $Enums.ClaimStatus
-  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  claimant?: Prisma.UserUpdateOneRequiredWithoutClaimsFiledNestedInput
-  assignedApprover?: Prisma.UserUpdateOneWithoutClaimsAssignedNestedInput
-  decidedBy?: Prisma.UserUpdateOneWithoutClaimsDecidedNestedInput
-  approverApprovedBy?: Prisma.UserUpdateOneWithoutClaimsEscalatedNestedInput
-  claimItems?: Prisma.ClaimItemUpdateManyWithoutClaimNestedInput
-  receipts?: Prisma.ReceiptUpdateManyWithoutClaimNestedInput
-  claimMessages?: Prisma.ClaimMessageUpdateManyWithoutClaimNestedInput
-  auditLogs?: Prisma.AuditLogUpdateManyWithoutClaimNestedInput
-}
-
-export type ClaimUncheckedUpdateWithoutRejectedByInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  claimantId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumClaimStatusFieldUpdateOperationsInput | $Enums.ClaimStatus
-  assignedApproverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
-  assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  lastRemindedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  reminderCount?: Prisma.IntFieldUpdateOperationsInput | number
-  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  claimItems?: Prisma.ClaimItemUncheckedUpdateManyWithoutClaimNestedInput
-  receipts?: Prisma.ReceiptUncheckedUpdateManyWithoutClaimNestedInput
-  claimMessages?: Prisma.ClaimMessageUncheckedUpdateManyWithoutClaimNestedInput
-  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutClaimNestedInput
-}
-
-export type ClaimUncheckedUpdateManyWithoutRejectedByInput = {
-  id?: Prisma.StringFieldUpdateOperationsInput | string
-  claimantId?: Prisma.StringFieldUpdateOperationsInput | string
-  title?: Prisma.StringFieldUpdateOperationsInput | string
-  status?: Prisma.EnumClaimStatusFieldUpdateOperationsInput | $Enums.ClaimStatus
-  assignedApproverId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  decidedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
-  approverApprovedById?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  approverApprovedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-  rejectionReason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  rejectedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submittedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   submissionCycle?: Prisma.IntFieldUpdateOperationsInput | number
   assignedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -2484,8 +2140,6 @@ export type ClaimSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   approverApprovedById?: boolean
   approverApprovedAt?: boolean
   rejectionReason?: boolean
-  rejectedById?: boolean
-  rejectedAt?: boolean
   submittedAt?: boolean
   submissionCycle?: boolean
   assignedAt?: boolean
@@ -2497,7 +2151,6 @@ export type ClaimSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
   claimItems?: boolean | Prisma.Claim$claimItemsArgs<ExtArgs>
   receipts?: boolean | Prisma.Claim$receiptsArgs<ExtArgs>
   claimMessages?: boolean | Prisma.Claim$claimMessagesArgs<ExtArgs>
@@ -2517,8 +2170,6 @@ export type ClaimSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   approverApprovedById?: boolean
   approverApprovedAt?: boolean
   rejectionReason?: boolean
-  rejectedById?: boolean
-  rejectedAt?: boolean
   submittedAt?: boolean
   submissionCycle?: boolean
   assignedAt?: boolean
@@ -2530,7 +2181,6 @@ export type ClaimSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
 }, ExtArgs["result"]["claim"]>
 
 export type ClaimSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -2545,8 +2195,6 @@ export type ClaimSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   approverApprovedById?: boolean
   approverApprovedAt?: boolean
   rejectionReason?: boolean
-  rejectedById?: boolean
-  rejectedAt?: boolean
   submittedAt?: boolean
   submissionCycle?: boolean
   assignedAt?: boolean
@@ -2558,7 +2206,6 @@ export type ClaimSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
 }, ExtArgs["result"]["claim"]>
 
 export type ClaimSelectScalar = {
@@ -2573,8 +2220,6 @@ export type ClaimSelectScalar = {
   approverApprovedById?: boolean
   approverApprovedAt?: boolean
   rejectionReason?: boolean
-  rejectedById?: boolean
-  rejectedAt?: boolean
   submittedAt?: boolean
   submissionCycle?: boolean
   assignedAt?: boolean
@@ -2584,13 +2229,12 @@ export type ClaimSelectScalar = {
   updatedAt?: boolean
 }
 
-export type ClaimOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "claimantId" | "title" | "status" | "assignedApproverId" | "decidedById" | "decidedAt" | "total" | "approverApprovedById" | "approverApprovedAt" | "rejectionReason" | "rejectedById" | "rejectedAt" | "submittedAt" | "submissionCycle" | "assignedAt" | "lastRemindedAt" | "reminderCount" | "createdAt" | "updatedAt", ExtArgs["result"]["claim"]>
+export type ClaimOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "claimantId" | "title" | "status" | "assignedApproverId" | "decidedById" | "decidedAt" | "total" | "approverApprovedById" | "approverApprovedAt" | "rejectionReason" | "submittedAt" | "submissionCycle" | "assignedAt" | "lastRemindedAt" | "reminderCount" | "createdAt" | "updatedAt", ExtArgs["result"]["claim"]>
 export type ClaimInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   claimant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
   claimItems?: boolean | Prisma.Claim$claimItemsArgs<ExtArgs>
   receipts?: boolean | Prisma.Claim$receiptsArgs<ExtArgs>
   claimMessages?: boolean | Prisma.Claim$claimMessagesArgs<ExtArgs>
@@ -2602,14 +2246,12 @@ export type ClaimIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
 }
 export type ClaimIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   claimant?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   assignedApprover?: boolean | Prisma.Claim$assignedApproverArgs<ExtArgs>
   decidedBy?: boolean | Prisma.Claim$decidedByArgs<ExtArgs>
   approverApprovedBy?: boolean | Prisma.Claim$approverApprovedByArgs<ExtArgs>
-  rejectedBy?: boolean | Prisma.Claim$rejectedByArgs<ExtArgs>
 }
 
 export type $ClaimPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2619,7 +2261,6 @@ export type $ClaimPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     assignedApprover: Prisma.$UserPayload<ExtArgs> | null
     decidedBy: Prisma.$UserPayload<ExtArgs> | null
     approverApprovedBy: Prisma.$UserPayload<ExtArgs> | null
-    rejectedBy: Prisma.$UserPayload<ExtArgs> | null
     claimItems: Prisma.$ClaimItemPayload<ExtArgs>[]
     receipts: Prisma.$ReceiptPayload<ExtArgs>[]
     claimMessages: Prisma.$ClaimMessagePayload<ExtArgs>[]
@@ -2637,8 +2278,6 @@ export type $ClaimPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     approverApprovedById: string | null
     approverApprovedAt: Date | null
     rejectionReason: string | null
-    rejectedById: string | null
-    rejectedAt: Date | null
     submittedAt: Date | null
     submissionCycle: number
     assignedAt: Date | null
@@ -3044,7 +2683,6 @@ export interface Prisma__ClaimClient<T, Null = never, ExtArgs extends runtime.Ty
   assignedApprover<T extends Prisma.Claim$assignedApproverArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$assignedApproverArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   decidedBy<T extends Prisma.Claim$decidedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$decidedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   approverApprovedBy<T extends Prisma.Claim$approverApprovedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$approverApprovedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  rejectedBy<T extends Prisma.Claim$rejectedByArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$rejectedByArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   claimItems<T extends Prisma.Claim$claimItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$claimItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   receipts<T extends Prisma.Claim$receiptsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   claimMessages<T extends Prisma.Claim$claimMessagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Claim$claimMessagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ClaimMessagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3089,8 +2727,6 @@ export interface ClaimFieldRefs {
   readonly approverApprovedById: Prisma.FieldRef<"Claim", 'String'>
   readonly approverApprovedAt: Prisma.FieldRef<"Claim", 'DateTime'>
   readonly rejectionReason: Prisma.FieldRef<"Claim", 'String'>
-  readonly rejectedById: Prisma.FieldRef<"Claim", 'String'>
-  readonly rejectedAt: Prisma.FieldRef<"Claim", 'DateTime'>
   readonly submittedAt: Prisma.FieldRef<"Claim", 'DateTime'>
   readonly submissionCycle: Prisma.FieldRef<"Claim", 'Int'>
   readonly assignedAt: Prisma.FieldRef<"Claim", 'DateTime'>
@@ -3540,25 +3176,6 @@ export type Claim$decidedByArgs<ExtArgs extends runtime.Types.Extensions.Interna
  * Claim.approverApprovedBy
  */
 export type Claim$approverApprovedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the User
-   */
-  select?: Prisma.UserSelect<ExtArgs> | null
-  /**
-   * Omit specific fields from the User
-   */
-  omit?: Prisma.UserOmit<ExtArgs> | null
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.UserInclude<ExtArgs> | null
-  where?: Prisma.UserWhereInput
-}
-
-/**
- * Claim.rejectedBy
- */
-export type Claim$rejectedByArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
    * Select specific fields to fetch from the User
    */

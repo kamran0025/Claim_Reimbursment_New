@@ -97,3 +97,19 @@ export function assertReassignable(
     );
   }
 }
+
+export function assertDecidable(
+  claim: Pick<Claim, 'status' | 'assignedApproverId' | 'approverApprovedById'>,
+  user: { id: string; role: Role },
+): void {
+  if (!isInReview(claim.status)) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_PENDING_APPROVAL, `Claim is not awaiting a decision (status: ${claim.status}).`);
+  }
+  if (user.role === Role.FINANCE) return;
+  if (isAtFinanceStage(claim)) {
+    throw new ApiError(ErrorCode.FINANCE_APPROVAL_REQUIRED, 'This claim is awaiting final approval from Finance.');
+  }
+  if (claim.assignedApproverId !== user.id) {
+    throw new ApiError(ErrorCode.CLAIM_NOT_ASSIGNED, 'This claim is not assigned to you.');
+  }
+}

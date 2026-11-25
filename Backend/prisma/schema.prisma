@@ -68,7 +68,6 @@ model User {
   claimsAssigned   Claim[]        @relation("ClaimAssignedApprover")
   claimsDecided    Claim[]        @relation("ClaimDecidedBy")
   claimsEscalated  Claim[]        @relation("ClaimApproverApprovedBy")
-  claimsRejected   Claim[]        @relation("ClaimRejectedBy")
   receiptsUploaded Receipt[]      @relation("ReceiptUploadedBy")
   messagesSent     ClaimMessage[] @relation("ClaimMessageSender")
   auditLogsActed   AuditLog[]     @relation("AuditLogActor")
@@ -86,8 +85,6 @@ model Claim {
   approverApprovedById String? // The approver who approved the claim, if applicable. Means we have hierarchy of approvers, and the claim was approved by one of them.
   approverApprovedAt   DateTime?
   rejectionReason       String?
-  rejectedById         String?
-  rejectedAt           DateTime?
   submittedAt          DateTime?
   submissionCycle      Int       @default(1)
   assignedAt           DateTime?
@@ -100,7 +97,6 @@ model Claim {
   assignedApprover   User?          @relation("ClaimAssignedApprover", fields: [assignedApproverId], references: [id])
   decidedBy          User?          @relation("ClaimDecidedBy", fields: [decidedById], references: [id])
   approverApprovedBy User?          @relation("ClaimApproverApprovedBy", fields: [approverApprovedById], references: [id])
-  rejectedBy         User?          @relation("ClaimRejectedBy", fields: [rejectedById], references: [id])
   claimItems         ClaimItem[]
   receipts           Receipt[]
   claimMessages      ClaimMessage[]

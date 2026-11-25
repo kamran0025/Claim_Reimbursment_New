@@ -108,8 +108,6 @@ export interface Claim {
   requiresFinanceApproval: boolean;
   submissionCycle: number;
   rejectionReason: string | null;
-  rejectedById: string | null;
-  rejectedAt: string | null;
   submittedAt: string | null;
   createdAt: string;
   updatedAt: string;

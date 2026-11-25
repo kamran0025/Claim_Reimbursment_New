@@ -44,8 +44,6 @@ export function serializeClaim(claim: ClaimWithRelations) {
     requiresFinanceApproval: requiresFinanceApproval(claim.total, Number(process.env.FINANCE_APPROVAL_THRESHOLD)),
     submissionCycle: claim.submissionCycle,
     rejectionReason: claim.rejectionReason,
-    rejectedById: claim.rejectedById,
-    rejectedAt: claim.rejectedAt ? claim.rejectedAt.toISOString() : null,
     submittedAt: claim.submittedAt ? claim.submittedAt.toISOString() : null,
     createdAt: claim.createdAt.toISOString(),
     updatedAt: claim.updatedAt.toISOString(),
