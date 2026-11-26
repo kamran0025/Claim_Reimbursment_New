@@ -13,3 +13,8 @@ export function useEmployees() {
 export function useExportClaims() {
   return useAction((filters: ExportFilters) => financeApi.exportClaims(filters));
 }
+
+/** Finance only: email reviewers about every claim still awaiting a decision, right now. */
+export function useSendReminderEmails() {
+  return useAction(() => financeApi.runApprovalReminders({ ignoreSchedule: true }));
+}

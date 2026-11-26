@@ -22,7 +22,7 @@ export const NAV_BY_ROLE: Record<Role, NavItem[]> = {
     { label: 'Employees', to: '/finance/employees' },
     { label: 'Categories', to: '/finance/categories' },
     { label: 'Audit Logs', to: '/finance/audit' },
-    { label: 'Export', to: '/finance/export' },
+    // { label: 'Export', to: '/finance/export' },
   ],
 };
 

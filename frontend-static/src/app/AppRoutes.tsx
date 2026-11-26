@@ -67,7 +67,7 @@ export function AppRoutes() {
           <Route path="/finance/employees" element={<EmployeesPage />} />
           <Route path="/finance/categories" element={<CategoriesPage />} />
           <Route path="/finance/audit" element={<AuditLogsPage />} />
-          <Route path="/finance/export" element={<ExportPage />} />
+          {/* <Route path="/finance/export" element={<ExportPage />} /> */}
         </Route>
       </Route>
 

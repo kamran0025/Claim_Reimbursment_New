@@ -15,6 +15,11 @@ export interface ReminderRunOptions {
   now?: Date;
   notifier?: Notifier;
   config?: ReminderConfig;
+  /**
+   * Skip the "waited long enough / not reminded recently" timing and remind on
+   * every claim still awaiting a decision. Used by Finance's manual "send now".
+   */
+  ignoreSchedule?: boolean;
 }
 
 export interface ReminderRunSummary {
@@ -200,7 +205,7 @@ export async function runApprovalReminders(options: ReminderRunOptions = {}): Pr
   const summary: ReminderRunSummary = { claimsReminded: 0, emailsSent: 0, emailsFailed: 0 };
 
   const overdue = await prisma.claim.findMany({
-    where: overdueClaimsWhere(now, config),
+    where: options.ignoreSchedule ? { status: { in: REMINDABLE_STATUSES } } : overdueClaimsWhere(now, config),
     select: overdueClaimSelect,
     orderBy: { assignedAt: 'asc' },
   });

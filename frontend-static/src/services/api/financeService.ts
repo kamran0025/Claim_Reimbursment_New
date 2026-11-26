@@ -55,7 +55,10 @@ export interface ReminderRunResult {
   emailsFailed: number;
 }
 
-/** Runs the approval-reminder job now (it otherwise runs on the server's cron). */
-export function runApprovalReminders(): Promise<ReminderRunResult> {
-  return request<ReminderRunResult>({ method: 'POST', url: '/finance/reminders/run' });
+/**
+ * Runs the approval-reminder job now (it otherwise runs on the server's cron).
+ * `ignoreSchedule` reminds on every pending claim, not just overdue ones.
+ */
+export function runApprovalReminders(options: { ignoreSchedule?: boolean } = {}): Promise<ReminderRunResult> {
+  return request<ReminderRunResult>({ method: 'POST', url: '/finance/reminders/run', data: { ignoreSchedule: !!options.ignoreSchedule } });
 }
