@@ -2,7 +2,7 @@ import express from 'express';
 import 'dotenv/config';
 import cors from 'cors';
 import logger, { httpLogger } from "./utils/logger.ts";
-import { errorMiddleware } from './middleware/errorMiddleware.ts';
+import { errorMiddleware, notFoundHandler } from './middleware/errorMiddleware.ts';
 import cookieParser from 'cookie-parser';
 import { authRouter } from './routes/auth.ts';
 import { usersRouter } from './routes/users.ts';
@@ -10,6 +10,8 @@ import { claimsRouter } from './routes/claims.ts';
 import { dashboardsRouter } from './routes/dashboards.ts';
 import { categoriesRouter } from './routes/categories.ts';
 import { auditRouter } from './routes/audit.ts';
+import { financeRouter } from './routes/finance.ts';
+import { startScheduler } from './jobs/scheduler.ts';
 
 const app = express();
 const PORT = process.env.PORT || 8080;
@@ -29,8 +31,13 @@ app.use('/users', usersRouter);
 app.use('/claims', claimsRouter);
 app.use('/dashboards', dashboardsRouter);
 app.use('/categories', categoriesRouter);
-app.use('/audit', auditRouter)
+app.use('/audit', auditRouter);
+app.use('/finance', financeRouter);
+
+app.use(notFoundHandler);
+
 
 app.listen(PORT, () => {
   logger.info(`Server is running on port ${PORT}`);
+  startScheduler();
 });

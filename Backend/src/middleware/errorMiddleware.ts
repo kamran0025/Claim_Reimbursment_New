@@ -1,6 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import logger from "../utils/logger.ts";
 import { ApiError, ErrorCode } from "../services/error.ts";
+import type { ApiErrorBody } from "../types/api.ts";
 
 export function errorMiddleware(
     err: unknown,
@@ -29,4 +30,9 @@ export function errorMiddleware(
         success: false,
         error: { code: ErrorCode.INTERNAL_ERROR, message: "Internal Server Error" },
     });
+}
+
+export function notFoundHandler(req: Request, res: Response): void {
+  const body: ApiErrorBody = { success: false, error: { code: ErrorCode.NOT_FOUND, message: `No route: ${req.method} ${req.path}` } };
+  res.status(404).json(body);
 }
