@@ -2,7 +2,7 @@ import type { ClaimStatus, Prisma } from "../../generated/prisma/client.ts";
 import { prisma } from "../lib/prisma.ts";
 import type { PageParams, Paginated } from "../types/api.ts";
 import { resolvePage } from "../utils/paginate.ts";
-import { assertClaimAccess, getClaimScopeFilter, type ScopeUser } from "./claimScope.ts";
+import { assertClaimInScope, getClaimScopeFilter, type ScopeUser } from "./claimScope.ts";
 import { ApiError, ErrorCode } from "./error.ts";
 import { serializeClaim, serializeClaimItem, serializeReceipt, serializeMessage } from "./serializers.ts";
 
@@ -33,7 +33,7 @@ export async function findClaimForUpdate(tx: Prisma.TransactionClient, claimId: 
 export const getClaimDetail = async (user: ScopeUser, claimId: string) => {
   const claim = await loadClaimOrThrow(claimId);
   if (!claim) throw new ApiError(ErrorCode.CLAIM_NOT_FOUND, "Claim not found.");
-  assertClaimAccess(user, claim);
+  assertClaimInScope(user, claim);
   return buildClaimDetail(claim);
 };
 
